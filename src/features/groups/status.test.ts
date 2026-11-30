@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sortGroups, summarizeGroup, type MyGroup } from './status';
+import { effectiveStatus, sortGroups, summarizeGroup, type MyGroup } from './status';
 
 const base: MyGroup = {
   id: 'g',
@@ -30,6 +30,19 @@ describe('summarizeGroup', () => {
 
   it('drawn and revealed shows the event date', () => {
     expect(summarizeGroup({ ...base, status: 'drawn', revealed: true }).kind).toBe('event');
+  });
+});
+
+describe('effectiveStatus', () => {
+  const now = new Date('2026-12-10T12:00:00Z');
+  it('open before the deadline stays open', () => {
+    expect(effectiveStatus('open', '2026-12-20T00:00:00Z', now)).toBe('open');
+  });
+  it('open after the deadline counts as closed', () => {
+    expect(effectiveStatus('open', '2026-12-01T00:00:00Z', now)).toBe('closed');
+  });
+  it('other statuses are unchanged', () => {
+    expect(effectiveStatus('drawn', '2026-12-01T00:00:00Z', now)).toBe('drawn');
   });
 });
 

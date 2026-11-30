@@ -25,6 +25,8 @@ export const ERROR_MESSAGES = {
   GROUP_FINISHED: 'Este grupo ya terminó.',
   DRAW_FAILED: 'No pudimos hacer el sorteo. Inténtalo de nuevo.',
   INVALID_INPUT: 'Revisa los datos e inténtalo de nuevo.',
+  NAME_TAKEN:
+    'Ya hay un participante con ese nombre. Añade algo que te distinga, como tu apellido o un apodo (ej. «Luis M.»).',
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_MESSAGES;

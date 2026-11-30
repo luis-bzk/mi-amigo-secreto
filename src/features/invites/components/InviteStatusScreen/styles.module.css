@@ -1,0 +1,34 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-2xl) 0;
+  text-align: center;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-3xl);
+  height: var(--space-3xl);
+  border: var(--border-dashed-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+}
+
+.icon svg {
+  width: var(--icon-l);
+  height: var(--icon-l);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-heavy);
+}
+
+.body {
+  max-width: calc(var(--content-max) * 0.8);
+  color: var(--color-text-muted);
+}

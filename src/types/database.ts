@@ -388,6 +388,10 @@ export type Database = {
         Args: { p_confirm_name: string; p_group_id: string }
         Returns: undefined
       }
+      display_name_taken: {
+        Args: { p_except?: string; p_group_id: string; p_name: string }
+        Returns: boolean
+      }
       draw_group: {
         Args: { p_confirm_name?: string; p_group_id: string }
         Returns: number
@@ -515,6 +519,7 @@ export type Database = {
         }[]
       }
       normalize_code: { Args: { p_code: string }; Returns: string }
+      normalize_display_name: { Args: { p_name: string }; Returns: string }
       notify: {
         Args: {
           p_group: string

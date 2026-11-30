@@ -1,0 +1,14 @@
+.owner {
+  color: var(--color-text-muted);
+}
+
+.owner strong {
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+}

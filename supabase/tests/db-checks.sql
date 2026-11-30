@@ -89,6 +89,33 @@ begin
   execute 'reset role';
 end $$;
 
+-- ---------------------------------------------------------------- unique names per group
+do $$
+begin
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a4');
+  begin
+    perform public.join_group(null, current_setting('test.code'), '  BETO ', 'Pista valida', null, null, null, null);
+    perform pg_temp.ok('same name (case/spaces) is rejected', false);
+  exception when others then perform pg_temp.ok('same name (case/spaces) is rejected', sqlerrm = 'NAME_TAKEN', sqlerrm);
+  end;
+  begin
+    perform public.join_group(null, current_setting('test.code'), 'Ána', 'Pista valida', null, null, null, null);
+    perform pg_temp.ok('same name with accent is rejected', false);
+  exception when others then perform pg_temp.ok('same name with accent is rejected', sqlerrm = 'NAME_TAKEN', sqlerrm);
+  end;
+  execute 'reset role';
+
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a2');
+  begin
+    perform public.update_my_member(current_setting('test.gid')::uuid, 'ana', 'Me gusta el futbol', null, null, null, null);
+    perform pg_temp.ok('rename to a taken name is rejected', false);
+  exception when others then perform pg_temp.ok('rename to a taken name is rejected', sqlerrm = 'NAME_TAKEN', sqlerrm);
+  end;
+  perform public.update_my_member(current_setting('test.gid')::uuid, 'Beto', 'Me gusta el futbol', null, null, null, null);
+  perform pg_temp.ok('keeping your own name is allowed', true);
+  execute 'reset role';
+end $$;
+
 -- ---------------------------------------------------------------- RLS / privileges
 do $$
 declare v int;

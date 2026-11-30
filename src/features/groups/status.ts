@@ -14,6 +14,15 @@ export type MyGroup = {
   revealed: boolean;
 };
 
+// Same rule as public.effective_status(): an 'open' group past its deadline counts as 'closed'.
+export function effectiveStatus(
+  status: GroupStatus,
+  joinDeadline: string,
+  now: Date = new Date(),
+): GroupStatus {
+  return status === 'open' && new Date(joinDeadline) < now ? 'closed' : status;
+}
+
 // What the Home list shows for each group. Dates stay ISO: the UI formats them locally.
 export type GroupSummary =
   | { kind: 'reveal'; badge: 'Sorteado' }

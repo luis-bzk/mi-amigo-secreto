@@ -13,6 +13,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Spinner } from '@/components/ui/Spinner';
 import { FormDemo } from './_components/FormDemo';
+import { InviteDemo } from './_components/InviteDemo';
 import { OverlayDemo } from './_components/OverlayDemo';
 import { ToastDemo } from './_components/ToastDemo';
 import styles from './styles.module.css';
@@ -83,6 +84,7 @@ export default function DevUiPage() {
         <div className={styles.stack}>
           <OverlayDemo />
           <ToastDemo />
+          <InviteDemo />
         </div>
       </section>
 

@@ -1,11 +1,16 @@
 .dialog {
   width: calc(100% - var(--space-xl));
   max-width: var(--modal-max-w);
+  max-height: calc(100dvh - var(--space-xl));
   margin: auto;
-  padding: 0;
+  padding: 0 0 var(--space-s);
   border: none;
   background-color: transparent;
   color: var(--color-surface-text);
+
+  /* Long content (e.g. "Tu carta") scrolls inside the dialog, not the page. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .dialog::backdrop {

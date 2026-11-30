@@ -1,0 +1,9 @@
+.table {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2xl) 0;
+}
+
+.deck {
+  width: 40%;
+}

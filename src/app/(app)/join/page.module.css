@@ -1,0 +1,14 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-heavy);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+}
