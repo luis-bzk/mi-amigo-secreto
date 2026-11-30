@@ -1,0 +1,16 @@
+.main {
+  display: grid;
+  place-content: center;
+  min-height: 100dvh;
+  text-align: center;
+}
+
+.title {
+  font-weight: 800;
+}
+
+@media (--md) {
+  .title {
+    letter-spacing: -0.02em;
+  }
+}

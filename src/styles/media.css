@@ -1,0 +1,6 @@
+/* Global breakpoints. CSS variables do not work inside @media, so we use @custom-media.
+   postcss.config.mjs makes these available in every CSS file. Mobile-first: add styles upward. */
+@custom-media --sm (min-width: 480px);
+@custom-media --md (min-width: 768px);
+@custom-media --lg (min-width: 1024px);
+@custom-media --reduced-motion (prefers-reduced-motion: reduce);

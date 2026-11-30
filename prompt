@@ -1,0 +1,79 @@
+# prompt
+
+Necesitamos crear una pagina web, la cual gira entorno a la dinámica del amigo secreto.
+La funcionalidad es que yo pueda registrarme de manera sencilla con Google, directo desde la cuenta gmail que ahora todo el mundo tiene.
+Cuando yo inicio sesión tengo dos opciones, o unirme a un grupo o crear un grupo.
+
+## Crear grupo
+
+Yo puedo crear un nuevo grupo para hacer el juego del amigo secreto, y esto me da dos opciones:
+a. invitar a un participante mediante link
+Aquí se genera un enlace único a nivel de sistema. Aquí otra persona puede abrirlo, si no está iniciada sesión, podrá iniciar sesión y continuar igual al enlace, esta funcionalidad es que te deja iniciar sesión y te redirige al enlace que estabas yendo.
+Y aquí el participante al abrir el enlace le sale un pop up diciendo que ha sido invitado al grupo de X persona, si acepta unirse, teniendo dos opciones para aceptar o no unirse. Si no se une vuelve a home, si se une aparece en la pagina del grupo.
+
+b. invitar a un participante mediante código.
+Se me crea un códio alfanumerico sencillo de 8 digitos, entre letras (minusculas y mayusculas) y numeros. Este codigo es único. Y debe estar asegurado de que no se repita con existentes. Y tenemos una opción "compartir" que con un mensaje sencillo da el codigo, para enviarlo por whatsapp o algo, o sino "copiar código".
+EL usuario entra en grupos, le da a la opción de "unirse a un nuevo grupo mediante código", introduce el código único a nivel de sistema y le sale el mismo pop up  de aceptar unirse, SIEMPRE, debemos manejar los banners de aceptación antes de cualquier acción.
+
+La finalidad de crear un grupo es tener varios participantes
+
+## Unirme a grupo
+
+Yo como usuario, si lo que deseo es unirme a un grupo, tengo las dos opciones de antes, unirme mediante un enlace o un codigo.
+Si ya tengo un grupo, puedo entrar, ver otros participantes de la sala o grupo, y poder ver un banner si aun no empieza el sorteo o si ya esta. Cuando me uno al grupo debo poner datos:
+obligatorios: Mi nombre, genero
+opcionales: algo sobre mi
+Aqui dejo alternativas o mejores opciones a poner, la idea es que cuando el participante se una ponga datos importantes, como el nombre y datos de ayuda para la persona que le toque ser su amigo secreto. Por ejemplo si a mi me toca Juanito, tal vez yo no lo conozco mucho, que podria darle?  ni idea, fuera bueno que cuando yo vea "me toco juanito" pueda ver datos de Juanito que me ayuden para ver algo interesante.
+
+## Sorteo amigo secreto
+
+Yo como creador de grupo, puedo ver si ya están todos los integrantes, de ser asi empiezo el sorteo de amigo secreto. La regla es simple, que a cada participante le toque alguien diferente, jamas puede tocarte a ti mismo, debe ser completamente aleatorio.
+Aquí quisiera meterle una animación tipo shuffle. PAra ello dentro del grupo, cuando lo abro, yo veo todos los particpantes cual cartas de una baraja, donde el lado de la carta aqui seria el nombre del participante, y podemos hacer algo para decorar bonito las cartas y que gire a entorno a eso. LA idea es esa, una vez esten todos los participantes se pueda ya hacer el sorteo y que esto visualmente tenga un efecto de barajar cartas.
+Nota importante, el creado de grupo TAMBIEN entra en el sorteo como un participante mas, eso es obvio, es por si acaso.
+
+Hay una posibilidad de volver a mezclar, pero requiere aceptar dos pop ups de seguridad, de estas se seguro y estas totalmente seguro, est accion es irrevocable,
+
+### Vista de participante
+
+Hasta que el organizador no haga el sorteo, cuando yo un participante entre a la sala/grupo podre vertodas als cartas de participantes, solo nombres pero.
+
+Una vez el grupo esta sorteado cada uno con su amigo secreto, cuando entre por primera vez al grupo se hara la misma animacion, de recoger todas las cartas, barajarlas y mezclarlas, y dejarlas como un cumulo de cartas como la tipica baraja mezclada que se queda en el centro de la mesa.
+Ahi me saldrá el mensaje de "toma una carta para conocer a tu amigo secreto". Hasta que no revele a mi amigo secreto, puedo salir, volver a home, y cada que entre al grupo aparecera ya ahora solo la baraja, una vez vi la animacion, ya cuando entre solo vere la baraja.
+PAra seleccionar una carta puedo mantener pulsada la carta y jalarla ahcia abajo como sacandola de la baraja, o sino darle a un boton (principalmente quisiera el jalon, asi que podrias poner la tipica animacion de que simula la accion a realizar, como que aparece el dedo arrastrando y se ve como una sombra blanca del dedo con la carta, basicamente la accion a realizar, que se repite en bucle cada 3 segundos, como en los juegos)
+Una vez arrastre la carta, saldra como la animacion de poker y ere la carta de mi amigo, como si estuviera en el aire, y a los segundos se retira la baraja como a una esquina y ahora lo central, lo que aparece sobre la mesa es la carta de mi amigo, con sus datos y algun dato para poder saber mas o menos que regalarle.
+Aqui se me ocurre que para las preguntas de unirse al grupo podria ser mas coo preguntas, y elegir como opciones o asi. o mejor que el participante ponga una frase o algo que ya de idea, tipo "me gustan las flores" y ya, y con eso sabes todo.
+Cuando salga y entre ahora ya solo ver la carta que me toco para ser amigo secreto.
+
+## Registro e inicio de sesion
+
+Tanto el inicio de sesion como el registro solo es con gmail, es decir, para entrar me aparecera el boton de iniciar sesion con el icono de gmail, indicando que se va a iniciar sesion con Google. Ahi tomaremos datos super base, solo el nombre y correo.
+
+## Tecnologias
+
+Estaba pensando en nextjs o react con vite o remix, junto a supabase o firebase, tal vez nextjs para meter ssr y toda la logica de negocio y validaciones que se hagan del lado del servidor.
+
+Ahora, esta es una idea base, necesito que me ayudes a mejorar la idea, ver mas flujos, flujos no contemplados, validaciones de seguridad, etc.
+Primero ayudame a refinar esto. para luego ya elaborar todas las ordenes de trabajo, porque por ejemplo aun no defino cosas como; si es en react, cada componente debe ser lo más atomico posible, impensable tener dos use effect juntos en un componente, impensable tener demasiado estados en un compoentne a menos que sea un componente, usar por ejemplo react hook forms, usar iconos, animaciones, no usar tailwind sino css modules y que cada componente tenga su styles.module.css, etc, pero tener variables de paletas, tamaños de letra, etc globales y que se importen, etc, entonces un cambio es en un punto especifico y no en un componente aislado, me explico? si quiero un padding, no voy al componente, voy a la variable global y veo padding-s, padding-m, etc, me explico? y no cambio el valor solo la variable
+
+---
+
+cosas que se me pasaron; fechas, poner la fecha del evento, eso es importante, hora, etc, y lo mas importante fecha maxima para unirse, proque claro, yo puedo abrir enlace y todo, pero me saldra pop up de si quiero unirme con info, y tal vez aun no me quiero unir, pero debe haber una fecha maxima.
+Tambien deberiamos tener un expulsar a alguien, por ejemplo, s emetoio alguien no deseado o desconocido, poder expulsarlo.
+Tambien quiero poner notificaciones nuestras, internas, tipo, me expulsaron, en la seccion de notificaciones puedo ver eso, me uni a un grupo, me sale que me uni, o me llega una notificacion con "ya se realizó el sorteo" o algo asi, creo que podria ser buena, y que tambien salgan como notificaciones al entrar, tipo "descubre a tu amigo secreto" etc.
+
+Lo del genero en el pnto 3.4 es buena, ahi ya das indicios, si solo hay una mujer ahi se caga, o si todos son mujeres no tiene sentido, no haria falta.
+Pero ahi algo importante, mientras no se haga el sorteo, cualquiera que entre solo vera cartas con nombre y decoradas, y vera la suya destacada, por ejemplo, todas blancas y la suya roja, una vez se sortee y saque mi amigo secreto, solo me dará la pista y el nombre, y claro opcionales rapidos es buena
+
+3.5 todo el sentido.
+claro si alguien se borra se notifica a todos y ahi ya se deshace el sorteo y toca rehacerlo.
+Cosas que no me gustan, ese glass o rounded con box shadows demasiado pronunciados que se ve que es ia de lejos, algo navideño, fuera bueno poder definir los estilos primero (pensado principalmente para mobile)
+
+REspondiendo decisiones
+
+1. lo quitas
+2. si
+3. si, debemos poner presupuestom fechas, y mas datos utiles, etc
+4. podemos ponerlo maximo 50
+5. si es FACIL y GRATIS, si.
+6. uy, eso me gusta, hay que dejarlo anotado
+7. español por ahora está bien
