@@ -14,8 +14,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "db:new": "supabase migration new",
-    "db:push": "supabase db push",
-    "db:types": "supabase gen types typescript --linked --schema public > src/types/database.ts"
+    "db:push": "supabase db push --remote",
+    "db:types": "supabase gen types typescript --remote --schema public > src/types/database.ts",
+    "db:check": "supabase db query --remote --yes --file supabase/tests/db-checks.sql"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

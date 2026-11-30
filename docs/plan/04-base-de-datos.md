@@ -13,12 +13,26 @@ Crear en Supabase, mediante migraciones versionadas, todas las tablas, los permi
 4. Los errores se lanzan con un código (`GROUP_FULL`) que `src/lib/errors.ts` traduce al español.
 5. Todas las funciones usan `set search_path = ''` y nombres totalmente cualificados (`public.x`), como recomienda Supabase por seguridad.
 
+## ✅ Estado: aplicada (30-nov-2026)
+El SQL definitivo está en `supabase/migrations/` y **es la fuente de verdad**. Los bloques de este documento son la especificación original.
+
+Correcciones respecto al borrador:
+1. **Nueva migración `grants`.** `alter default privileges ... in schema` **no** puede revocar `EXECUTE` a `PUBLIC`, porque ese permiso es global. La migración 9 revoca todas las funciones y concede solo la lista pública.
+   - **Regla:** toda función nueva en una migración futura debe llevar su propio `revoke`/`grant` explícito.
+2. **Columnas cualificadas.** En `run_daily_maintenance` y en el resto de funciones, todas las columnas van con alias de tabla para evitar ambigüedades con los parámetros `OUT` de PL/pgSQL.
+3. **`--remote` obligatorio.** La CLI 3.x apunta a local por defecto, así que los scripts pasan `--remote`.
+
+Pruebas: `supabase/tests/db-checks.sql` corre 32 comprobaciones en una transacción con `ROLLBACK`, sin dejar datos.
+```bash
+npm run db:check
+```
+
 ## Cómo crear y aplicar migraciones
 ```bash
-npm run db:new -- schema           # crea supabase/migrations/<timestamp>_schema.sql
-# ...pega el SQL...
-npm run db:push                    # aplica en el proyecto vinculado
+npm run db:new -- nombre           # crea supabase/migrations/<timestamp>_nombre.sql
+npm run db:push                    # aplica en el proyecto vinculado (supabase db push --remote)
 npm run db:types                   # regenera src/types/database.ts
+npm run db:check                   # corre las comprobaciones de la fase 04
 ```
 - Una migración ya aplicada **no se edita**. Los cambios van en una migración nueva.
 - Si algo falla a mitad de desarrollo y no hay datos reales, puedes reiniciar el proyecto dev desde el panel (*Database → Reset*) y volver a hacer `db:push`.
