@@ -1,0 +1,8 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-l) var(--gutter) var(--space-2xl);
+}

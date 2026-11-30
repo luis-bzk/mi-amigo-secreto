@@ -1,0 +1,7 @@
+.avatarFallback {
+  display: inline-block;
+  width: calc(var(--space-xl) + var(--space-xs));
+  height: calc(var(--space-xl) + var(--space-xs));
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-raised);
+}

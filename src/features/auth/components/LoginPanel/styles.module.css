@@ -1,0 +1,18 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.context {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  color: var(--color-accent);
+}
+
+.legal {
+  font-size: var(--fs-xs);
+  text-align: center;
+  color: var(--color-text-muted);
+}

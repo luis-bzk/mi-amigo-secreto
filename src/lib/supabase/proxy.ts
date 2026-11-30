@@ -1,0 +1,69 @@
+import { createServerClient } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
+import { publicEnv } from '@/lib/env';
+import type { Database } from '@/types/database';
+
+// Routes reachable without a session.
+const PUBLIC_PREFIXES = ['/login', '/auth/', '/privacidad', '/terminos', '/api/cron/', '/dev/'];
+
+function isPublicPath(pathname: string) {
+  return PUBLIC_PREFIXES.some(
+    (prefix) => pathname === prefix.replace(/\/$/, '') || pathname.startsWith(prefix),
+  );
+}
+
+// Refreshes the Supabase session cookies on every request and applies optimistic
+// auth redirects. Real authorization still happens in the data layer and in the RPCs.
+export async function updateSession(request: NextRequest) {
+  let response = NextResponse.next({ request });
+
+  const supabase = createServerClient<Database>(
+    publicEnv.NEXT_PUBLIC_SUPABASE_URL,
+    publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet, headers) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options),
+          );
+          Object.entries(headers).forEach(([key, value]) => response.headers.set(key, value));
+        },
+      },
+    },
+  );
+
+  // Do not run code between createServerClient and getClaims(): it refreshes the session.
+  // getClaims() verifies the JWT signature (asymmetric keys) without a network round trip.
+  const { data } = await supabase.auth.getClaims();
+  const isSignedIn = Boolean(data?.claims?.sub);
+  const { pathname, search } = request.nextUrl;
+
+  const redirectTo = (path: string) => {
+    const url = request.nextUrl.clone();
+    const [targetPath, targetQuery = ''] = path.split('?');
+    url.pathname = targetPath;
+    url.search = targetQuery ? `?${targetQuery}` : '';
+    const redirect = NextResponse.redirect(url);
+    // Keep refreshed session cookies and their no-cache headers on the redirect.
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    response.headers.forEach((value, key) => {
+      if (key.toLowerCase() !== 'location') redirect.headers.set(key, value);
+    });
+    return redirect;
+  };
+
+  if (!isSignedIn && !isPublicPath(pathname)) {
+    return redirectTo(`/login?next=${encodeURIComponent(`${pathname}${search}`)}`);
+  }
+
+  if (isSignedIn && pathname === '/login') {
+    return redirectTo('/');
+  }
+
+  return response;
+}
