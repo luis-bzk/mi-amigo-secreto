@@ -1,5 +1,6 @@
 import 'server-only';
 import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
 
@@ -19,6 +20,9 @@ export type CurrentProfile = CurrentUser & {
 // Wrapped in cache() so several components in one render share one call.
 // Reads cookies => call it only inside a <Suspense> boundary (Cache Components).
 export const getCurrentUser = cache(async (): Promise<CurrentUser> => {
+  // Session work is per-request. supabase-js reads the clock (Date.now()) to check token
+  // expiry, which Cache Components forbids while prerendering: stop prerendering here.
+  await connection();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) redirect('/login');
