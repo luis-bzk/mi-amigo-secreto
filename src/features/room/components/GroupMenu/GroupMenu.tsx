@@ -9,8 +9,10 @@ import {
   MoreHorizontal,
   Pencil,
   Settings2,
+  Shuffle,
   Trash2,
 } from 'lucide-react';
+import { drawGroup } from '@/features/draw/actions';
 import { useState } from 'react';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -31,7 +33,10 @@ type GroupMenuProps = {
   canReopen: boolean;
 };
 
-type Dialog = 'close' | 'delete' | 'leave' | 'bans' | 'info' | null;
+type Dialog = 'close' | 'delete' | 'leave' | 'bans' | 'info' | 'redraw' | 'redrawConfirm' | null;
+
+// 1 draw + 3 redraws (same limit as public.draw_group).
+const MAX_DRAWS = 4;
 
 export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,6 +45,8 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
   const { bans, load: loadBans, remove: removeBan, isLoading: bansLoading } = useBans(group.id);
 
   const beforeDraw = group.status === 'open' || group.status === 'closed';
+  const redrawsLeft = MAX_DRAWS - group.drawCount;
+  const canRedraw = isOwner && group.status === 'drawn' && redrawsLeft > 0;
 
   const openDialog = (next: Dialog) => {
     setMenuOpen(false);
@@ -59,9 +66,14 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
         <MenuItem icon={<Info />} onClick={() => openDialog('info')}>
           Información del grupo
         </MenuItem>
-        {beforeDraw && (
+        {group.status !== 'finished' && (
           <MenuItem icon={<Pencil />} href={`/groups/${group.id}/card`}>
             Editar mi carta
+          </MenuItem>
+        )}
+        {canRedraw && (
+          <MenuItem icon={<Shuffle />} onClick={() => openDialog('redraw')}>
+            Repetir sorteo
           </MenuItem>
         )}
         {isOwner && beforeDraw && (
@@ -142,6 +154,37 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
         title={`¿Salir de «${group.name}»?`}
         description="Podrás volver a unirte con la invitación mientras las inscripciones sigan abiertas."
         confirmLabel="Salir del grupo"
+      />
+      <ConfirmDialog
+        open={dialog === 'redraw'}
+        onClose={closeDialog}
+        tone="danger"
+        onConfirm={() => setDialog('redrawConfirm')}
+        title="¿Seguro que quieres repetir el sorteo?"
+        description="Todos perderán su amigo secreto actual, incluso quienes ya lo vieron."
+        confirmLabel="Continuar"
+      />
+      <ConfirmDialog
+        open={dialog === 'redrawConfirm'}
+        onClose={closeDialog}
+        loading={isPending}
+        tone="danger"
+        requireText={group.name}
+        onConfirm={() =>
+          run(() => drawGroup(group.id, group.name), {
+            success: 'Sorteo repetido: todos vuelven a sacar carta',
+            onSuccess: closeDialog,
+          })
+        }
+        title="Esta acción es irreversible"
+        description={
+          <p>
+            Se hará un sorteo nuevo y todos tendrán que volver a sacar su carta. Te{' '}
+            {redrawsLeft === 1 ? 'queda' : 'quedan'} <strong>{redrawsLeft}</strong>{' '}
+            {redrawsLeft === 1 ? 're-sorteo' : 're-sorteos'}.
+          </p>
+        }
+        confirmLabel="Repetir sorteo"
       />
       <ConfirmDialog
         open={dialog === 'delete'}

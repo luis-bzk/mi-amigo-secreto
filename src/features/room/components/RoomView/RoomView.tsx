@@ -1,13 +1,12 @@
 import { JoinedToast } from '@/features/invites/components/JoinedToast';
 import { roomBanner } from '../../banner';
 import { getRoom } from '../../queries';
-import { CardTable } from '../CardTable';
 import { DrawnPlaceholder } from '../DrawnPlaceholder';
 import { GroupInfoStrip } from '../GroupInfoStrip';
 import { GroupMenu } from '../GroupMenu';
 import { RoomHeader } from '../RoomHeader';
 import { RoomStatusBanner } from '../RoomStatusBanner';
-import { TableActions } from '../TableActions';
+import { TableArea } from '../TableArea';
 import styles from './styles.module.css';
 
 type RoomViewProps = {
@@ -42,14 +41,13 @@ export async function RoomView({ params, searchParams }: RoomViewProps) {
       {beforeDraw ? (
         <>
           <RoomStatusBanner banner={roomBanner(group, count, me.isOwner)} />
-          <CardTable
+          <TableArea
+            group={group}
             members={members}
-            groupId={group.id}
-            groupName={group.name}
-            viewerIsOwner={me.isOwner}
-            editable={beforeDraw}
+            isOwner={me.isOwner}
+            invite={room.invite}
+            autoOpenInvite={query.created === '1'}
           />
-          <TableActions room={room} autoOpenInvite={query.created === '1'} />
         </>
       ) : (
         <DrawnPlaceholder finished={group.status === 'finished'} />

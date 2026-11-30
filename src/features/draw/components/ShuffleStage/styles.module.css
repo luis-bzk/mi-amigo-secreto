@@ -1,0 +1,44 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* Same grid as the card table, so the shuffle starts exactly where the cards are. */
+.stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m) var(--space-s);
+  perspective: 1200px;
+}
+
+@media (--sm) {
+  .stage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  z-index: var(--z);
+  aspect-ratio: var(--card-ratio);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.caption {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  color: var(--color-accent);
+}

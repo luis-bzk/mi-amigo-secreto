@@ -1,0 +1,1 @@
+export { TableArea } from './TableArea';

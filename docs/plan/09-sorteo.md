@@ -6,6 +6,19 @@ El organizador inicia el sorteo; el servidor asigna de forma segura y la pantall
 ## Prerrequisitos
 - Fase 08 completa. La función `draw_group` (fase 04) ya existe.
 
+## ✅ Estado: implementada (30-nov-2026)
+
+- **Animación:** `useShuffleSequence` (`useAnimate` de motion) + `ShuffleStage`.
+  - Fases: reunir → girar → riffle ×2 → asentar.
+  - Dura ~3,2 s; con *reduced motion*, ~0,4 s.
+  - La geometría (`offsetsToCenter`, `tilt`, `riffleSide`) son funciones puras con tests.
+- **Acción en paralelo:** `drawGroup` se lanza a la vez que la animación (`useDrawFlow`). Si falla, incluido un fallo de red, la mesa vuelve y aparece un toast.
+- **StrictMode:** la limpieza del efecto cancela la ejecución y no se usa una ref de "solo una vez". `useAnimate` detiene las animaciones en el desmontaje simulado y esa ref dejaba la animación colgada.
+- **Re-sorteo:** desde el menú, con 2 diálogos y escribiendo el nombre del grupo. Límite de 4 sorteos en total.
+- **Pendiente:**
+  - emails del sorteo: fase 11;
+  - "Estado de las cartas" y el banner "el sorteo se repitió": fase 10.
+
 ## Regla de oro
 **La animación es decorativa.** El resultado lo decide `draw_group` en Postgres **antes** de animar. El navegador nunca recibe asignaciones ajenas, ni siquiera el del organizador.
 
