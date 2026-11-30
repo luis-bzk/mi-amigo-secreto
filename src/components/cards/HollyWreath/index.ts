@@ -1,0 +1,1 @@
+export { HollyWreath } from './HollyWreath';

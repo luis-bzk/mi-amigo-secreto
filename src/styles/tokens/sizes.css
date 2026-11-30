@@ -1,0 +1,15 @@
+:root {
+  --touch-min: 44px;
+  --button-h: 52px;
+  --button-h-s: 40px;
+  --input-h: 52px;
+  --chip-h: 36px;
+  --header-h: 56px;
+  --icon-s: 16px;
+  --icon-m: 20px;
+  --icon-l: 24px;
+  --content-max: 480px;
+  --sheet-max-h: 85dvh;
+  --modal-max-w: 420px;
+  --card-ratio: 250 / 356;
+}

@@ -1,0 +1,16 @@
+/* Hard, offset shadows only. Never blur. */
+:root {
+  --border-width: 1.5px;
+  --border-ink: var(--border-width) solid var(--color-ink);
+  --border-subtle: var(--border-width) solid var(--color-border-subtle);
+  --border-dashed-accent: var(--border-width) dashed var(--color-accent);
+
+  --shadow-press: 0 3px 0 var(--color-shadow);
+  --shadow-card: 0 4px 0 var(--color-shadow);
+  --shadow-lifted: 0 10px 0 var(--color-shadow);
+  --shadow-none: 0 0 0 transparent;
+
+  --press-offset: 3px;
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-offset: 2px;
+}

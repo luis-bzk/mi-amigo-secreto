@@ -1,0 +1,64 @@
+.dialog {
+  width: calc(100% - var(--space-xl));
+  max-width: var(--modal-max-w);
+  margin: auto;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-surface-text);
+}
+
+.dialog::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.dialog[open] {
+  animation: pop-in var(--duration-base) var(--ease-back);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-l);
+  border: var(--border-ink);
+  border-radius: var(--radius-sheet);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lifted);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-heavy);
+}
+
+.close {
+  margin: calc(var(--space-s) * -1) calc(var(--space-s) * -1) 0 0;
+  color: var(--color-surface-text);
+}
+
+.close:hover:not(:disabled) {
+  background-color: var(--color-surface-sunken);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  font-size: var(--fs-m);
+  line-height: var(--lh-body);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-m)) scale(0.97);
+  }
+}

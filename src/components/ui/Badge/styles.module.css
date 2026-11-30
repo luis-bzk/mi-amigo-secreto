@@ -1,0 +1,31 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: var(--space-l);
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.action {
+  background-color: var(--color-action);
+  color: var(--color-action-text);
+}
+
+.outline {
+  border: var(--border-width) solid currentcolor;
+  color: inherit;
+}
+
+.accent {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.muted {
+  background-color: var(--color-bg-raised);
+  color: var(--color-text-muted);
+}

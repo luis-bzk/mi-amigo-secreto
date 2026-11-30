@@ -1,0 +1,10 @@
+:root {
+  --z-base: 0;
+  --z-raised: 1;
+  --z-deck: 10;
+  --z-header: 50;
+  --z-actions: 60;
+  --z-sheet: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}

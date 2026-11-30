@@ -1,0 +1,4 @@
+.textarea {
+  line-height: var(--lh-body);
+  resize: vertical;
+}

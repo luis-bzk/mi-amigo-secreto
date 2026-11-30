@@ -1,0 +1,13 @@
+.deck {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--card-ratio);
+}
+
+/* Each layer sits 2px lower/right than the one above it (--layer = depth from the top). */
+.layer {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--layer) * var(--space-3xs)), calc(var(--layer) * var(--space-3xs)))
+    rotate(var(--tilt));
+}

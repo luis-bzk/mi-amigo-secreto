@@ -1,0 +1,12 @@
+.icon {
+  width: var(--icon-m);
+  height: var(--icon-m);
+}
+
+.red {
+  color: var(--color-suit-red);
+}
+
+.green {
+  color: var(--color-suit-green);
+}

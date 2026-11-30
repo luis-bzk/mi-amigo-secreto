@@ -1,5 +1,19 @@
 import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, Inter } from 'next/font/google';
+import { ToastProvider } from '@/components/ui/Toast';
 import './globals.css';
+
+const display = Bricolage_Grotesque({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display-loaded',
+});
+
+const body = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-body-loaded',
+});
 
 export const metadata: Metadata = {
   title: 'Amigo Secreto',
@@ -13,8 +27,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html lang="es" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 }

@@ -1,0 +1,1 @@
+export { SuitIcon } from './SuitIcon';

@@ -1,0 +1,90 @@
+/* Primitives: raw palette. Components must NOT use these directly; use the semantic tokens below. */
+:root {
+  --felt-950: #0b1a13;
+  --felt-900: #12291f;
+  --felt-700: #1d3f30;
+  --felt-500: #2e5443;
+  --felt-300: #b9ccc0;
+  --paper-50: #fffdf8;
+  --paper-100: #f6f1e7;
+  --paper-200: #efe6d4;
+  --paper-400: #b8ae9c;
+  --ink-900: #1a1a17;
+  --ink-600: #4a4a44;
+  --ink-500: #5c574d;
+  --cranberry-500: #c0352b;
+  --cranberry-600: #b02f26;
+  --suit-red-500: #c8312a;
+  --suit-green-500: #1f4d33;
+  --holly-500: #2c6646;
+  --gold-400: #e2b44b;
+  --gold-300: #f3d27e;
+  --gold-700: #8a6a12;
+}
+
+/* Semantic tokens: what components use. */
+:root {
+  /* Table (page background) */
+  --color-bg: var(--felt-900);
+  --color-bg-raised: var(--felt-700);
+  --color-border-subtle: var(--felt-500);
+  --color-text: var(--paper-100);
+  --color-text-muted: var(--felt-300);
+
+  /* Paper surfaces (cards, sheets, light buttons) */
+  --color-surface: var(--paper-100);
+  --color-surface-strong: var(--paper-50);
+  --color-surface-sunken: var(--paper-200);
+  --color-surface-border: var(--paper-400);
+  --color-surface-text: var(--ink-900);
+  --color-surface-text-muted: var(--ink-600);
+  --color-surface-label: var(--ink-500);
+
+  /* Ink and shadows */
+  --color-ink: var(--ink-900);
+  --color-shadow: var(--felt-950);
+  --color-overlay: rgb(11 26 19 / 72%);
+
+  /* Actions */
+  --color-action: var(--cranberry-500);
+  --color-action-hover: var(--cranberry-600);
+  --color-action-text: var(--paper-100);
+  --color-danger: var(--cranberry-500);
+  --color-danger-text: var(--paper-100);
+
+  /* Accent (focus, notices, highlights) */
+  --color-accent: var(--gold-400);
+  --color-accent-soft: var(--gold-300);
+  --color-accent-strong: var(--gold-700);
+  --color-accent-text: var(--ink-900);
+  --color-focus: var(--gold-400);
+  /* Solid gold fill for call-to-action banners; NOT re-mapped on paper surfaces. */
+  --color-highlight: var(--gold-400);
+  --color-highlight-text: var(--ink-900);
+
+  /* Form feedback */
+  --color-error: var(--color-accent);
+
+  /* Cards */
+  --color-card-face: var(--paper-50);
+  --color-card-back: var(--cranberry-500);
+  --color-card-back-stripe: var(--cranberry-600);
+  --color-suit-red: var(--suit-red-500);
+  --color-suit-green: var(--suit-green-500);
+  --color-holly: var(--holly-500);
+  --color-holly-dark: var(--suit-green-500);
+  --color-berry: var(--suit-red-500);
+}
+
+/* Paper surfaces (modals, sheets, cards) re-map the "on table" tokens so any component
+   placed inside keeps readable contrast without knowing where it is. */
+[data-surface='paper'] {
+  --color-text: var(--color-surface-text);
+  --color-text-muted: var(--color-surface-text-muted);
+  --color-bg-raised: var(--color-surface-sunken);
+  --color-border-subtle: var(--color-surface-border);
+  --color-error: var(--color-danger);
+  --color-accent: var(--color-accent-strong);
+
+  color: var(--color-text);
+}

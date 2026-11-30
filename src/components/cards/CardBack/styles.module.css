@@ -1,0 +1,87 @@
+.card {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--card-ratio);
+  overflow: visible;
+}
+
+.shadow {
+  fill: var(--color-shadow);
+}
+
+.edge {
+  fill: var(--color-card-face);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.field {
+  fill: var(--color-card-back);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.flake,
+.flakeFaint {
+  fill: none;
+  stroke: var(--color-card-face);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.flakeFaint {
+  opacity: 0.55;
+}
+
+.sprig {
+  fill: var(--color-holly-dark);
+}
+
+.dot {
+  fill: var(--color-card-face);
+}
+
+.dashedFrame {
+  fill: none;
+  stroke: var(--color-card-face);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.medallion {
+  fill: var(--color-card-face);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.vine {
+  fill: none;
+  stroke: var(--color-holly);
+  stroke-width: 1;
+}
+
+.leafDark {
+  fill: var(--color-holly-dark);
+}
+
+.leaf {
+  fill: var(--color-holly);
+}
+
+.berry,
+.ribbon {
+  fill: var(--color-berry);
+}
+
+.giftBox {
+  fill: var(--color-holly-dark);
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+}
+
+.bow {
+  fill: var(--color-berry);
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}

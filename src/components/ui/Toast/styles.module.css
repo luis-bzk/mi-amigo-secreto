@@ -1,0 +1,13 @@
+.region {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--button-h) + var(--space-xl));
+  left: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}

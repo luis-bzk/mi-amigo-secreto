@@ -1,3 +1,49 @@
-/* Order matters: breakpoints first, then tokens (phase 03), then reset. */
+/* Order matters: breakpoints, tokens, reset, then base element styles. */
 @import '../styles/media.css';
+@import '../styles/tokens/colors.css';
+@import '../styles/tokens/spacing.css';
+@import '../styles/tokens/typography.css';
+@import '../styles/tokens/radius.css';
+@import '../styles/tokens/shadows.css';
+@import '../styles/tokens/motion.css';
+@import '../styles/tokens/z-index.css';
+@import '../styles/tokens/sizes.css';
 @import '../styles/reset.css';
+
+html {
+  color-scheme: dark;
+}
+
+/* Lock page scroll while a modal or sheet is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-m);
+  line-height: var(--lh-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: var(--lh-snug);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}

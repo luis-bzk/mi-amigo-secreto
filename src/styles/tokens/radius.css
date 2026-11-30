@@ -1,0 +1,8 @@
+:root {
+  --radius-xs: 3px;
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-card: 10px;
+  --radius-sheet: 14px;
+  --radius-pill: 999px;
+}

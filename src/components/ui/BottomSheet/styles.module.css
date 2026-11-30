@@ -1,0 +1,66 @@
+.sheet {
+  width: 100%;
+  max-width: var(--content-max);
+  max-height: var(--sheet-max-h);
+  margin: auto auto 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--color-surface-text);
+}
+
+.sheet::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.sheet[open] {
+  animation: slide-up var(--duration-slow) var(--ease-out);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-height: var(--sheet-max-h);
+  padding: var(--space-s) var(--space-m) var(--space-xl);
+  border: var(--border-ink);
+  border-bottom: none;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background-color: var(--color-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.handle {
+  align-self: center;
+  width: var(--space-2xl);
+  height: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-border);
+}
+
+.title {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-heavy);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}

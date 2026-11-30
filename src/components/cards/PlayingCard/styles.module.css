@@ -1,0 +1,76 @@
+/* Font sizes here are SVG user units (the card is a 250x356 viewBox and scales as a whole),
+   so they are fixed on purpose and not typography tokens. */
+.card {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--card-ratio);
+  overflow: visible;
+}
+
+.shadow {
+  fill: var(--color-shadow);
+}
+
+.face {
+  fill: var(--color-card-face);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.frameOuter {
+  fill: none;
+  stroke: var(--color-suit-red);
+  stroke-width: 2.5;
+}
+
+.frameInner {
+  fill: none;
+  stroke: var(--color-suit-red);
+  stroke-width: 1;
+}
+
+.red {
+  color: var(--color-suit-red);
+  fill: var(--color-suit-red);
+}
+
+.green {
+  color: var(--color-suit-green);
+  fill: var(--color-suit-green);
+}
+
+.cornerLetter {
+  font-family: var(--font-display);
+  font-weight: var(--fw-heavy);
+  /* stylelint-disable-next-line scale-unlimited/declaration-strict-value */
+  font-size: 30px;
+}
+
+.name {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: var(--fw-heavy);
+}
+
+/* stylelint-disable scale-unlimited/declaration-strict-value */
+.nameL {
+  font-size: 26px;
+}
+
+.nameM {
+  font-size: 21px;
+}
+
+.nameS {
+  font-size: 17px;
+}
+
+.mineTag {
+  fill: var(--color-suit-red);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 2px;
+}
+/* stylelint-enable scale-unlimited/declaration-strict-value */
