@@ -1,25 +1,21 @@
 import { Suspense } from 'react';
 import { PageContainer } from '@/components/layout/PageContainer';
-import { getCurrentProfile } from '@/features/auth/queries';
+import { Greeting } from '@/features/auth/components/Greeting';
+import { GroupListSkeleton } from '@/features/groups/components/GroupListSkeleton';
+import { HomeActions } from '@/features/groups/components/HomeActions';
+import { MyGroups } from '@/features/groups/components/MyGroups';
 import styles from './page.module.css';
 
-// Placeholder Home: the real one (groups list, banners) is built in phase 06.
 export default function HomePage() {
   return (
-    <PageContainer>
-      <Suspense fallback={<p className={styles.muted}>Cargando…</p>}>
+    <PageContainer className={styles.page}>
+      <Suspense fallback={<span className={styles.greetingFallback} />}>
         <Greeting />
       </Suspense>
+      <Suspense fallback={<GroupListSkeleton />}>
+        <MyGroups />
+      </Suspense>
+      <HomeActions />
     </PageContainer>
-  );
-}
-
-async function Greeting() {
-  const profile = await getCurrentProfile();
-  return (
-    <section className={styles.greeting}>
-      <span className={styles.muted}>Hola,</span>
-      <h1 className={styles.name}>{profile.fullName}</h1>
-    </section>
   );
 }

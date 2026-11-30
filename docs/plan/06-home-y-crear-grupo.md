@@ -6,6 +6,14 @@ Home con la lista de mis grupos y sus estados, y el flujo para crear un grupo: d
 ## Prerrequisitos
 - Fases 03, 04 y 05 completas.
 
+## ✅ Estado: implementada (30-nov-2026)
+
+Cambios respecto al borrador:
+- **Nueva migración 10 `my_groups()`.** La Home necesita "¿yo ya revelé?", y `revealed_at` no es legible por columna desde el cliente. Una sola RPC devuelve todo lo que la lista necesita.
+- **Fechas.** Se formatean en el navegador con el componente `LocalDateTime` (patrón `useSyncExternalStore`). El servidor corre en UTC y mostraría horas equivocadas.
+- **Fecha límite sugerida.** Se rellena desde el `onChange` del campo del evento, sin `useEffect`, mientras el usuario no la haya tocado.
+- **Sala provisional.** `/groups/[groupId]` es temporal (`GroupRoomPreview`) para que crear un grupo no termine en un 404. La fase 08 la reemplaza.
+
 ---
 
 ## Home (`/`)

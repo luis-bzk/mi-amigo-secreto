@@ -1,0 +1,16 @@
+.line {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
+.highlight {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  color: var(--color-action);
+}
+
+.muted {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}

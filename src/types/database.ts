@@ -500,6 +500,20 @@ export type Database = {
         }
       }
       mark_shuffle_seen: { Args: { p_group_id: string }; Returns: undefined }
+      my_groups: {
+        Args: never
+        Returns: {
+          event_at: string
+          id: string
+          is_owner: boolean
+          join_deadline: string
+          max_members: number
+          member_count: number
+          name: string
+          revealed: boolean
+          status: Database["public"]["Enums"]["group_status"]
+        }[]
+      }
       normalize_code: { Args: { p_code: string }; Returns: string }
       notify: {
         Args: {

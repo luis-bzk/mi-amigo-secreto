@@ -1,0 +1,35 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-tight);
+}
+
+.track {
+  height: var(--space-2xs);
+  margin-top: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-raised);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  width: var(--progress);
+  height: 100%;
+  background-color: var(--color-accent);
+  transition: width var(--duration-base) var(--ease-out);
+}

@@ -1,16 +1,9 @@
-.greeting {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
+.page {
+  min-height: calc(100dvh - var(--header-h));
+  padding-bottom: 0;
 }
 
-.name {
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-heavy);
-  line-height: var(--lh-tight);
-}
-
-.muted {
-  font-size: var(--fs-s);
-  color: var(--color-text-muted);
+.greetingFallback {
+  display: block;
+  height: calc(var(--space-2xl) + var(--space-s));
 }

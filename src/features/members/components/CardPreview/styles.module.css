@@ -1,0 +1,15 @@
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.card {
+  width: calc(var(--space-3xl) * 2);
+}
+
+.caption {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,28 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.budget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-xs);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+}
+
+.budgetRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.9fr);
+  gap: var(--space-xs);
+}
