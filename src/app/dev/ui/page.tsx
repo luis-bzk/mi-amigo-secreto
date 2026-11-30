@@ -97,6 +97,9 @@ export default function DevUiPage() {
           <PlayingCard name="Sofía" suit="heart" mine />
           <PlayingCard name="Maximiliano" suit="club" />
           <PlayingCard name="María José Fernández" suit="diamond" />
+          <PlayingCard name="Luis Berrezueta" suit="spade" mine />
+          <PlayingCard name="Bartolomé Esteban de la Fuente y Cordero" suit="club" />
+          <PlayingCard name="Anastasia Wolkonsky-Pérez de los Ríos" suit="heart" />
         </div>
         <div className={styles.row}>
           <SuitIcon suit="heart" />

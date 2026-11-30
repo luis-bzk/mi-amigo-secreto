@@ -1,6 +1,6 @@
 import clsx from 'clsx';
-import { HollyWreath } from '../HollyWreath';
-import { SuitShape } from '../SuitShape';
+import { Bow } from '../Bow';
+import { SuitIcon } from '../SuitIcon';
 import { isRedSuit, type Suit } from '../suits';
 import styles from './styles.module.css';
 
@@ -8,72 +8,52 @@ type PlayingCardProps = {
   name: string;
   suit: Suit;
   initial?: string;
-  /** The viewer's own card: double red frame, bow and the "TÚ" tag. */
+  /** The viewer's own card: double red frame and the "TÚ" tag. */
   mine?: boolean;
   className?: string;
 };
 
-const MAX_VISIBLE_CHARS = 12;
-
+// The name is ALWAYS shown in full: it wraps onto several lines and its size steps
+// down with its length. Everything is sized in container units (cqi), so the card
+// looks the same at 90px on the table and at 320px when revealed.
 function nameSizeClass(length: number) {
-  if (length <= 7) return styles.nameL;
-  if (length <= 10) return styles.nameM;
-  return styles.nameS;
+  if (length <= 7) return styles.nameXL;
+  if (length <= 12) return styles.nameL;
+  if (length <= 20) return styles.nameM;
+  if (length <= 30) return styles.nameS;
+  return styles.nameXS;
 }
 
-// Card face, viewBox 250x356 (6 units of hard shadow at the bottom). Scales to its container width.
 export function PlayingCard({ name, suit, initial, mine = false, className }: PlayingCardProps) {
-  const trimmed = name.trim();
-  const visibleName =
-    trimmed.length > MAX_VISIBLE_CHARS ? `${trimmed.slice(0, MAX_VISIBLE_CHARS - 1)}…` : trimmed;
-  const letter = (initial ?? trimmed.charAt(0)).toUpperCase();
+  const fullName = name.trim();
+  const letter = (initial ?? fullName.charAt(0)).toUpperCase();
   const suitClass = isRedSuit(suit) ? styles.red : styles.green;
 
-  const corner = (
-    <>
-      <text x="26" y="50" textAnchor="middle" className={clsx(styles.cornerLetter, suitClass)}>
-        {letter}
-      </text>
-      <SuitShape suit={suit} transform="translate(26 70) scale(0.65)" className={suitClass} />
-    </>
-  );
-
   return (
-    <svg
-      viewBox="0 0 250 356"
-      className={clsx(styles.card, className)}
+    <div
+      className={clsx(styles.card, mine && styles.mine, className)}
       role="img"
-      aria-label={mine ? `Tu carta: ${trimmed}` : `Carta de ${trimmed}`}
+      aria-label={mine ? `Tu carta: ${fullName}` : `Carta de ${fullName}`}
     >
-      <rect x="0" y="6" width="250" height="350" rx="14" className={styles.shadow} />
-      <rect x="0.75" y="0.75" width="248.5" height="348.5" rx="14" className={styles.face} />
-      {mine && (
-        <>
-          <rect x="10" y="10" width="230" height="330" rx="9" className={styles.frameOuter} />
-          <rect x="15" y="15" width="220" height="320" rx="6" className={styles.frameInner} />
-        </>
-      )}
+      <div className={styles.face} aria-hidden="true">
+        <span className={clsx(styles.corner, styles.topLeft, suitClass)}>
+          {letter}
+          <SuitIcon suit={suit} className={styles.cornerSuit} />
+        </span>
+        <SuitIcon suit={suit} className={clsx(styles.pip, styles.topRight)} />
+        <SuitIcon suit={suit} className={clsx(styles.pip, styles.bottomLeft)} />
+        <span className={clsx(styles.corner, styles.bottomRight, suitClass)}>
+          {letter}
+          <SuitIcon suit={suit} className={styles.cornerSuit} />
+        </span>
 
-      {corner}
-      <SuitShape suit={suit} transform="translate(212 42)" className={suitClass} />
-      <SuitShape suit={suit} transform="translate(38 308) rotate(180)" className={suitClass} />
-      <g transform="rotate(180 125 175)">{corner}</g>
+        <Bow className={styles.bow} />
 
-      <HollyWreath transform="translate(125 172)" withBow={mine} />
-
-      <text
-        x="125"
-        y="181"
-        textAnchor="middle"
-        className={clsx(styles.name, nameSizeClass(visibleName.length))}
-      >
-        {visibleName}
-      </text>
-      {mine && (
-        <text x="125" y="202" textAnchor="middle" className={styles.mineTag}>
-          TÚ
-        </text>
-      )}
-    </svg>
+        <span className={styles.center}>
+          <span className={clsx(styles.name, nameSizeClass(fullName.length))}>{fullName}</span>
+          {mine && <span className={styles.tag}>TÚ</span>}
+        </span>
+      </div>
+    </div>
   );
 }

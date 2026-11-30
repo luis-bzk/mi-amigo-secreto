@@ -1,76 +1,157 @@
-/* Font sizes here are SVG user units (the card is a 250x356 viewBox and scales as a whole),
-   so they are fixed on purpose and not typography tokens. */
-.card {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: var(--card-ratio);
-  overflow: visible;
-}
+/*
+ * Card internals are proportional to the card width (cqi = 1% of the card's inline size),
+ * so they cannot be fixed design tokens: the strict-value rule is disabled for this file
+ * on purpose. Colors, borders, fonts and shadows still come from tokens.
+ */
+/* stylelint-disable scale-unlimited/declaration-strict-value */
 
-.shadow {
-  fill: var(--color-shadow);
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--card-ratio);
+  container-type: inline-size;
 }
 
 .face {
-  fill: var(--color-card-face);
-  stroke: var(--color-ink);
-  stroke-width: 1.5;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32cqi 9cqi 20cqi;
+  border: var(--border-ink);
+  border-radius: 5.6cqi;
+  background-color: var(--color-card-face);
+  color: var(--color-ink);
+  box-shadow: 0 2.4cqi 0 var(--color-shadow);
+  overflow: hidden;
 }
 
-.frameOuter {
-  fill: none;
-  stroke: var(--color-suit-red);
-  stroke-width: 2.5;
+/* Own card: double red frame drawn inside the edge. */
+.mine .face::before,
+.mine .face::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
 }
 
-.frameInner {
-  fill: none;
-  stroke: var(--color-suit-red);
-  stroke-width: 1;
+.mine .face::before {
+  inset: 4cqi;
+  border: 1cqi solid var(--color-suit-red);
+  border-radius: 3.6cqi;
+}
+
+.mine .face::after {
+  inset: 6.4cqi;
+  border: 0.4cqi solid var(--color-suit-red);
+  border-radius: 2.4cqi;
+}
+
+/* Corners: initial + suit, like a poker card index. */
+.corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8cqi;
+  font-family: var(--font-display);
+  font-size: 11cqi;
+  font-weight: var(--fw-heavy);
+  line-height: 1;
+}
+
+.corner .cornerSuit {
+  width: 6.5cqi;
+  height: 6.5cqi;
+}
+
+.topLeft {
+  top: 7cqi;
+  left: 8cqi;
+}
+
+.bottomRight {
+  right: 8cqi;
+  bottom: 7cqi;
+  transform: rotate(180deg);
+}
+
+.face .pip {
+  position: absolute;
+  width: 8cqi;
+  height: 8cqi;
+}
+
+.topRight {
+  top: 8cqi;
+  right: 8cqi;
+}
+
+.bottomLeft {
+  bottom: 8cqi;
+  left: 8cqi;
+  transform: rotate(180deg);
 }
 
 .red {
   color: var(--color-suit-red);
-  fill: var(--color-suit-red);
 }
 
 .green {
   color: var(--color-suit-green);
-  fill: var(--color-suit-green);
 }
 
-.cornerLetter {
-  font-family: var(--font-display);
-  font-weight: var(--fw-heavy);
-  /* stylelint-disable-next-line scale-unlimited/declaration-strict-value */
-  font-size: 30px;
+.face .bow {
+  position: absolute;
+  top: 9cqi;
+  left: 50%;
+  width: 34cqi;
+  transform: translateX(-50%);
+}
+
+/* Name: centered, wraps on as many lines as needed, never truncated. */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2cqi;
+  width: 100%;
 }
 
 .name {
-  fill: var(--color-ink);
   font-family: var(--font-display);
   font-weight: var(--fw-heavy);
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: manual;
 }
 
-/* stylelint-disable scale-unlimited/declaration-strict-value */
+.nameXL {
+  font-size: 16cqi;
+}
+
 .nameL {
-  font-size: 26px;
+  font-size: 13cqi;
 }
 
 .nameM {
-  font-size: 21px;
+  font-size: 11.5cqi;
 }
 
 .nameS {
-  font-size: 17px;
+  font-size: 10.5cqi;
 }
 
-.mineTag {
-  fill: var(--color-suit-red);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: var(--fw-semibold);
-  letter-spacing: 2px;
+.nameXS {
+  font-size: 9.5cqi;
 }
-/* stylelint-enable scale-unlimited/declaration-strict-value */
+
+.tag {
+  font-family: var(--font-body);
+  font-size: 5cqi;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.15em;
+  color: var(--color-suit-red);
+}
