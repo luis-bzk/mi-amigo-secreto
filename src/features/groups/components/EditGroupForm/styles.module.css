@@ -1,0 +1,19 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-actions);
+  display: flex;
+  gap: var(--space-s);
+  padding: var(--space-m) 0 var(--space-l);
+  background-color: var(--color-bg);
+}
+
+.primary {
+  flex: 1;
+}

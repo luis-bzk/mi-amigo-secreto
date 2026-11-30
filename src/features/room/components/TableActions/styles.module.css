@@ -1,0 +1,11 @@
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-actions);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: auto;
+  padding: var(--space-m) 0 var(--space-l);
+  background-color: var(--color-bg);
+}

@@ -15,7 +15,17 @@ const CURRENCY_OPTIONS = CURRENCIES.map((code) => ({ value: code, label: code })
 const toOptionalNumber = (value: unknown) =>
   value === '' || value == null ? undefined : Number(value);
 
-export function GroupScheduleStep() {
+type GroupScheduleStepProps = {
+  /** Create: suggest a deadline from the event date. Edit: never overwrite the saved one. */
+  suggestDeadline?: boolean;
+  /** Edit: the max cannot go below the people already at the table. */
+  minMembers?: number;
+};
+
+export function GroupScheduleStep({
+  suggestDeadline = true,
+  minMembers = GROUP_LIMITS.members.min,
+}: GroupScheduleStepProps) {
   const {
     register,
     control,
@@ -27,7 +37,7 @@ export function GroupScheduleStep() {
   const eventField = register('eventAt', {
     // Suggest a deadline while the user has not chosen one.
     onChange: (event: { target: { value: string } }) => {
-      if (getFieldState('joinDeadline').isDirty) return;
+      if (!suggestDeadline || getFieldState('joinDeadline').isDirty) return;
       setValue('joinDeadline', suggestedDeadline(event.target.value), { shouldValidate: false });
     },
   });
@@ -82,7 +92,7 @@ export function GroupScheduleStep() {
             label="Máximo de participantes"
             required
             hint="Tú cuentas como participante. Al completarse, las inscripciones se cierran solas."
-            min={GROUP_LIMITS.members.min}
+            min={Math.max(GROUP_LIMITS.members.min, minMembers)}
             max={GROUP_LIMITS.members.max}
             value={field.value}
             onChange={field.onChange}

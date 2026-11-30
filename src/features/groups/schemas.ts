@@ -52,18 +52,37 @@ type ScheduleFields = {
 };
 
 // Same business rules as the database (DEADLINE_IN_PAST, EVENT_BEFORE_DEADLINE, budget_range).
-function refineSchedule(data: ScheduleFields, ctx: z.RefinementCtx) {
-  const event = new Date(data.eventAt);
-  const deadline = new Date(data.joinDeadline);
+// On edit the deadline may already be past (a group closed by date can still be renamed).
+const scheduleRefinement =
+  ({ requireFutureDeadline }: { requireFutureDeadline: boolean }) =>
+  (data: ScheduleFields, ctx: z.RefinementCtx) => {
+    const event = new Date(data.eventAt);
+    const deadline = new Date(data.joinDeadline);
 
-  if (Number.isNaN(event.getTime())) {
-    ctx.addIssue({ code: 'custom', path: ['eventAt'], message: 'Elige la fecha del evento' });
-  }
-  if (Number.isNaN(deadline.getTime())) {
-    ctx.addIssue({ code: 'custom', path: ['joinDeadline'], message: 'Elige la fecha límite' });
-  } else if (deadline <= new Date()) {
-    ctx.addIssue({ code: 'custom', path: ['joinDeadline'], message: 'Debe ser una fecha futura' });
-  }
+    if (Number.isNaN(event.getTime())) {
+      ctx.addIssue({ code: 'custom', path: ['eventAt'], message: 'Elige la fecha del evento' });
+    }
+    if (Number.isNaN(deadline.getTime())) {
+      ctx.addIssue({ code: 'custom', path: ['joinDeadline'], message: 'Elige la fecha límite' });
+    } else if (requireFutureDeadline && deadline <= new Date()) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['joinDeadline'],
+        message: 'Debe ser una fecha futura',
+      });
+    }
+    checkOrderAndBudget(data, ctx, event, deadline);
+  };
+
+const refineSchedule = scheduleRefinement({ requireFutureDeadline: true });
+const refineEditSchedule = scheduleRefinement({ requireFutureDeadline: false });
+
+function checkOrderAndBudget(
+  data: ScheduleFields,
+  ctx: z.RefinementCtx,
+  event: Date,
+  deadline: Date,
+) {
   if (!Number.isNaN(event.getTime()) && !Number.isNaN(deadline.getTime()) && event < deadline) {
     ctx.addIssue({
       code: 'custom',
@@ -102,6 +121,27 @@ export const createGroupInputSchema = z
 
 export type CreateGroupFormValues = z.input<typeof createGroupFormSchema>;
 export type CreateGroupInput = z.input<typeof createGroupInputSchema>;
+
+// Edit group (owner, before the draw): group fields only, no card.
+export const updateGroupFormSchema = z
+  .object({
+    ...groupBaseShape,
+    eventAt: z.string().min(1, 'Elige la fecha del evento'),
+    joinDeadline: z.string().min(1, 'Elige la fecha límite'),
+  })
+  .superRefine(refineEditSchedule);
+
+export const updateGroupInputSchema = z
+  .object({
+    groupId: z.uuid(),
+    ...groupBaseShape,
+    eventAt: z.iso.datetime({ offset: true }),
+    joinDeadline: z.iso.datetime({ offset: true }),
+  })
+  .superRefine(refineEditSchedule);
+
+export type UpdateGroupFormValues = z.input<typeof updateGroupFormSchema>;
+export type UpdateGroupInput = z.input<typeof updateGroupInputSchema>;
 
 // Fields validated on each wizard step (react-hook-form trigger()).
 export const CREATE_GROUP_STEPS = [

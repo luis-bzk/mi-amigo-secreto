@@ -55,21 +55,6 @@
   stroke-width: 1.5;
 }
 
-.vine {
-  fill: none;
-  stroke: var(--color-holly);
-  stroke-width: 1;
-}
-
-.leafDark {
-  fill: var(--color-holly-dark);
-}
-
-.leaf {
-  fill: var(--color-holly);
-}
-
-.berry,
 .ribbon {
   fill: var(--color-berry);
 }

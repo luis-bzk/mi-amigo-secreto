@@ -6,6 +6,16 @@ La sala del grupo (`/groups/[groupId]`) antes del sorteo: cartas de los particip
 ## Prerrequisitos
 - Fase 07 completa.
 
+## ✅ Estado: implementada (30-nov-2026)
+
+Notas:
+- **Estado efectivo.** Se calcula en TypeScript (`effectiveStatus`) con la misma regla que la base de datos, porque los tipos generados no conocen la columna virtual.
+- **Nombre bloqueado tras el sorteo.** Se marca `readOnly`, no `disabled`, porque react-hook-form envía los campos `disabled` como `undefined`.
+- **Editar grupo.** Se monta solo en el cliente (`ClientOnly`): las fechas se muestran en la zona horaria del navegador.
+- **Pendiente para la fase 09:** el botón "Iniciar sorteo", "Estado de las cartas" y "Repetir sorteo".
+- **Pendiente para la fase 10:** la vista del grupo sorteado. Hoy se muestra `DrawnPlaceholder`.
+- **Realtime de miembros: pospuesto.** La sala se actualiza al navegar o recargar.
+
 ---
 
 ## 1. Página y datos

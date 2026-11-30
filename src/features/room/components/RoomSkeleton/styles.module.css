@@ -1,0 +1,43 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.title,
+.strip {
+  display: block;
+  border-radius: var(--radius-m);
+  background-color: var(--color-bg-raised);
+}
+
+.title {
+  width: 60%;
+  height: var(--space-xl);
+}
+
+.strip {
+  height: calc(var(--space-2xl) + var(--space-xs));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m) var(--space-s);
+}
+
+.card {
+  animation: pulse 1.4s var(--ease-in-out) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (--reduced-motion) {
+  .card {
+    animation: none;
+  }
+}

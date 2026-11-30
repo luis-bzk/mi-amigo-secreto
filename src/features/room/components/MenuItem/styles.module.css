@@ -1,0 +1,37 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  width: 100%;
+  min-height: var(--button-h);
+  padding: 0 var(--space-s);
+  border: none;
+  border-radius: var(--radius-m);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-medium);
+  text-align: left;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item:hover,
+.item:focus-visible {
+  background-color: var(--color-bg-raised);
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--color-text-muted);
+}
+
+.icon svg {
+  width: var(--icon-m);
+  height: var(--icon-m);
+}
+
+.danger,
+.danger .icon {
+  color: var(--color-danger);
+}

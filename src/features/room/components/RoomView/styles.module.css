@@ -1,0 +1,6 @@
+.room {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-height: calc(100dvh - var(--header-h) - var(--space-l));
+}

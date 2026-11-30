@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-left: calc(var(--space-s) * -1);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  flex-shrink: 0;
+  border-radius: var(--radius-m);
+  color: var(--color-text);
+}
+
+.back svg {
+  width: var(--icon-l);
+  height: var(--icon-l);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}

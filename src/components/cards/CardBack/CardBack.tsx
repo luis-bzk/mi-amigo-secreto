@@ -63,24 +63,7 @@ export function CardBack({ className }: CardBackProps) {
 
       <g transform={`translate(${CENTER.x} ${CENTER.y})`}>
         <circle r={MEDALLION_R} className={styles.medallion} />
-        <circle r="49" className={styles.vine} />
-        {Array.from({ length: 8 }, (_, index) => index * 45).map((angle) => (
-          <g key={angle} transform={`rotate(${angle})`}>
-            <path
-              d={HOLLY_LEAF}
-              transform="translate(-6 -50) rotate(-18) scale(0.8)"
-              className={styles.leafDark}
-            />
-            <path
-              d={HOLLY_LEAF}
-              transform="translate(9 -47) rotate(30) scale(0.7)"
-              className={styles.leaf}
-            />
-            <circle cx="2" cy="-54" r="3.4" className={styles.berry} />
-            <circle cx="-3" cy="-58" r="2.8" className={styles.berry} />
-          </g>
-        ))}
-        <g transform="translate(0 4)">
+        <g transform="translate(0 8) scale(1.55)">
           <rect x="-20" y="-12" width="40" height="30" rx="2" className={styles.giftBox} />
           <rect x="-23" y="-19" width="46" height="9" rx="2" className={styles.giftBox} />
           <rect x="-4" y="-19" width="8" height="37" className={styles.ribbon} />

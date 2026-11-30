@@ -1,0 +1,32 @@
+.description {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface-sunken);
+  white-space: pre-line;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.item dt {
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-surface-label);
+}
+
+.item dd {
+  margin: 0;
+  font-weight: var(--fw-medium);
+}

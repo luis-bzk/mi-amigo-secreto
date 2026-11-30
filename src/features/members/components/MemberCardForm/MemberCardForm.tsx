@@ -42,7 +42,9 @@ export function MemberCardForm({ suit, nameLocked = false }: MemberCardFormProps
         error={errors.displayName?.message}
         maxLength={MEMBER_LIMITS.displayName.max}
         autoComplete="given-name"
-        disabled={nameLocked}
+        // readOnly (not disabled): react-hook-form submits disabled fields as undefined.
+        readOnly={nameLocked}
+        aria-readonly={nameLocked || undefined}
         {...register('displayName')}
       />
 

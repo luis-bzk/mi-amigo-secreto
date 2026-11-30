@@ -67,7 +67,8 @@
   outline-offset: var(--focus-offset);
 }
 
-.control:disabled {
+.control:disabled,
+.control:read-only:not(select) {
   background-color: var(--color-surface-sunken);
   color: var(--color-surface-text-muted);
   cursor: not-allowed;

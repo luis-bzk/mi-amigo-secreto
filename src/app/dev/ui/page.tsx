@@ -14,6 +14,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Spinner } from '@/components/ui/Spinner';
 import { FormDemo } from './_components/FormDemo';
 import { InviteDemo } from './_components/InviteDemo';
+import { RoomDemo } from './_components/RoomDemo';
 import { OverlayDemo } from './_components/OverlayDemo';
 import { ToastDemo } from './_components/ToastDemo';
 import styles from './styles.module.css';
@@ -28,6 +29,11 @@ export default function DevUiPage() {
         <p className={styles.eyebrow}>Design system</p>
         <h1 className={styles.title}>Mesa navideña</h1>
       </header>
+
+      <section className={styles.section} data-testid="room-demo">
+        <h2 className={styles.sectionTitle}>Sala (organizador)</h2>
+        <RoomDemo />
+      </section>
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Botones</h2>

@@ -1,0 +1,1 @@
+export { RoomSkeleton } from './RoomSkeleton';

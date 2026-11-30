@@ -1,0 +1,1 @@
+export { GroupInfoStrip } from './GroupInfoStrip';
