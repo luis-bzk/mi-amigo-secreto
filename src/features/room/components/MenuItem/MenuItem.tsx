@@ -7,7 +7,10 @@ type MenuItemProps = {
   icon: ReactNode;
   children: ReactNode;
   tone?: 'default' | 'danger';
-} & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });
+  /** For links: also runs on click (e.g. close the sheet before navigating). */
+  onClick?: () => void;
+  href?: string;
+};
 
 // One row of an options menu: a link or a button, full width, 52px tall.
 export function MenuItem({ icon, children, tone = 'default', href, onClick }: MenuItemProps) {
@@ -21,7 +24,7 @@ export function MenuItem({ icon, children, tone = 'default', href, onClick }: Me
     </>
   );
   return href ? (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} onClick={onClick}>
       {content}
     </Link>
   ) : (

@@ -54,8 +54,41 @@
   font-size: var(--fs-m);
   box-shadow: var(--shadow-press);
 
+  /* When a field gets focus on mobile, keep it clear of the sticky header and of the
+     sticky "Guardar / Cancelar" bar at the bottom of the forms. */
+  scroll-margin-top: calc(var(--header-h) + var(--space-m));
+  scroll-margin-bottom: calc(var(--button-h) + var(--space-2xl));
+
   /* Paper input: native pickers/icons must use light-scheme (dark) glyphs. */
   color-scheme: light;
+}
+
+/* Date/time inputs on mobile (iOS Safari above all): without this they ignore width: 100%
+   (they keep their intrinsic width and overflow), center the value and collapse their height
+   when empty. The native picker still opens on tap. */
+.control[type='date'],
+.control[type='time'],
+.control[type='datetime-local'] {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  appearance: none;
+  text-align: left;
+}
+
+.control::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: left;
+}
+
+.control::-webkit-datetime-edit {
+  padding: 0;
+}
+
+.control::-webkit-calendar-picker-indicator {
+  margin-left: auto;
+  cursor: pointer;
 }
 
 .control::placeholder {

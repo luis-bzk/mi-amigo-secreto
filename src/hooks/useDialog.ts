@@ -12,6 +12,13 @@ export function useDialog(open: boolean, onClose: () => void) {
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
+    // IMPORTANT: always close on cleanup. When navigating, Next.js keeps the previous page
+    // mounted but hidden (React <Activity>), which runs effect cleanups but does NOT remove
+    // the DOM. A modal <dialog> left open stays in the top layer and makes the NEW page
+    // inert (nothing can be clicked or typed until a full reload).
+    return () => {
+      if (dialog.open) dialog.close();
+    };
   }, [open]);
 
   const onCancel = (event: SyntheticEvent<HTMLDialogElement>) => {

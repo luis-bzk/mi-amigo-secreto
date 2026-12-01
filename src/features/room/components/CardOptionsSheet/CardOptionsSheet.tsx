@@ -70,6 +70,7 @@ export function CardOptionsSheet({
         {member.isMe && (
           <ButtonLink
             href={`/groups/${groupId}/card`}
+            onClick={onClose}
             variant="secondary"
             fullWidth
             iconLeft={<Pencil aria-hidden="true" />}

@@ -72,7 +72,11 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
           Información del grupo
         </MenuItem>
         {group.status !== 'finished' && (
-          <MenuItem icon={<Pencil />} href={`/groups/${group.id}/card`}>
+          <MenuItem
+            icon={<Pencil />}
+            href={`/groups/${group.id}/card`}
+            onClick={() => setMenuOpen(false)}
+          >
             Editar mi carta
           </MenuItem>
         )}
@@ -87,7 +91,11 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
           </MenuItem>
         )}
         {isOwner && beforeDraw && (
-          <MenuItem icon={<Settings2 />} href={`/groups/${group.id}/edit`}>
+          <MenuItem
+            icon={<Settings2 />}
+            href={`/groups/${group.id}/edit`}
+            onClick={() => setMenuOpen(false)}
+          >
             Editar grupo
           </MenuItem>
         )}
