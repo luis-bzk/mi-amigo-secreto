@@ -426,6 +426,13 @@ export type Database = {
           reason: string
         }[]
       }
+      get_my_groups_impact: {
+        Args: never
+        Returns: {
+          group_name: string
+          impact: string
+        }[]
+      }
       get_my_member: {
         Args: { p_group_id: string }
         Returns: {

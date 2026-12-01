@@ -1,0 +1,72 @@
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-heavy);
+  overflow-wrap: anywhere;
+}
+
+.email {
+  overflow: hidden;
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.section,
+.danger {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.danger {
+  padding: var(--space-m);
+  border: var(--border-width) dashed var(--color-danger);
+  border-radius: var(--radius-m);
+}
+
+.sectionTitle {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.dangerText {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
+.legal {
+  font-size: var(--fs-s);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.legal a {
+  color: inherit;
+}

@@ -1,8 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/features/auth/queries';
+import { sendDrawEmails } from '@/features/notifications/email';
 import { failFromDbError } from '@/lib/errors';
 import { fail, ok, type Result } from '@/lib/result';
 import { sqlNullable } from '@/lib/rpc';
@@ -26,10 +28,12 @@ export async function drawGroup(
   });
   if (error || data == null) return failFromDbError(error);
 
-  // Emails ("¡Ya se hizo el sorteo!") are added in phase 11.
+  // Emails go out after the response, so the shuffle never waits for Resend.
+  const drawCount = data;
+  after(() => sendDrawEmails(groupId, drawCount > 1));
   revalidatePath('/');
   revalidatePath(`/groups/${groupId}`);
-  return ok({ drawCount: data });
+  return ok({ drawCount });
 }
 
 // Remember that I already watched the shuffle (so next time I only see the deck).

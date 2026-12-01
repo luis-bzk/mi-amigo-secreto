@@ -1,0 +1,1 @@
+export { EmailPreference } from './EmailPreference';

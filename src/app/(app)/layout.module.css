@@ -5,3 +5,9 @@
   border-radius: var(--radius-pill);
   background-color: var(--color-bg-raised);
 }
+
+.bellFallback {
+  display: inline-block;
+  width: var(--touch-min);
+  height: var(--touch-min);
+}

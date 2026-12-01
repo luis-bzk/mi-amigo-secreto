@@ -1,0 +1,39 @@
+.bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: var(--radius-m);
+  color: var(--color-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bell:hover {
+  background-color: var(--color-bg-raised);
+}
+
+.bell svg {
+  width: var(--icon-l);
+  height: var(--icon-l);
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-2xs);
+  right: var(--space-3xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--icon-m);
+  height: var(--icon-m);
+  padding: 0 var(--space-2xs);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-action);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-heavy);
+  line-height: 1;
+  color: var(--color-action-text);
+}

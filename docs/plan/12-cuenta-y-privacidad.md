@@ -6,6 +6,21 @@ Página de cuenta con preferencias, cierre de sesión, **borrado de cuenta** con
 ## Prerrequisitos
 - Fase 11 completa.
 
+## ✅ Estado: implementada (30-nov-2026)
+
+- **Migración `…1200_account_impact.sql`:** `get_my_groups_impact()`, de solo lectura, con las mismas reglas que `prepare_account_deletion`. Revoke/grant explícitos (`anon` no puede ejecutarla).
+- **`features/account/`:**
+  - `ProfileForm` (react-hook-form + zod);
+  - `EmailPreference` (`Switch` optimista, nuevo en `components/ui`);
+  - `DeleteAccount` con dos `ConfirmDialog`: impacto real y luego escribir **ELIMINAR**.
+- **`deleteAccount`:**
+  1. `prepare_account_deletion` con la sesión del usuario;
+  2. `auth.admin.deleteUser` con la secret key;
+  3. `signOut({ scope: 'local' })`;
+  4. redirige a `/login?deleted=1`.
+- **Páginas legales:** `/privacidad` y `/terminos` son estáticas, en el grupo `(legal)`, con enlaces desde el login y la cuenta.
+- **Pendiente:** el contacto real en `/privacidad` lo pone el responsable de la app.
+
 ---
 
 ## 1. Página `/account`

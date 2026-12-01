@@ -1,0 +1,74 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: var(--touch-min);
+  cursor: pointer;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.label {
+  font-weight: var(--fw-semibold);
+}
+
+.description {
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
+/* Visually hidden but focusable: the track below is its picture. */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--space-2xl) + var(--space-2xs));
+  height: calc(var(--space-l) + var(--space-2xs));
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-raised);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.thumb {
+  position: absolute;
+  top: var(--space-3xs);
+  left: var(--space-3xs);
+  width: var(--space-l);
+  height: var(--space-l);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-strong);
+  box-shadow: var(--shadow-press);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.input:checked + .track {
+  background-color: var(--color-action);
+}
+
+.input:checked + .track .thumb {
+  transform: translateX(calc(var(--space-l) - var(--space-2xs)));
+}
+
+.input:focus-visible + .track {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.input:disabled + .track {
+  opacity: 0.5;
+}

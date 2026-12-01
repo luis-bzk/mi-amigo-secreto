@@ -7,6 +7,23 @@ Un centro de notificaciones interno en tiempo real (campana, lista y banners en 
 - Fases 04–10. Las RPC ya insertan las notificaciones; aquí se muestran.
 - Para emails: cuenta de Resend y, para enviar a terceros, un dominio verificado (fase 01, tarea 7).
 
+## ✅ Estado: implementada (30-nov-2026)
+
+- **Textos:** `features/notifications/messages.ts` (`describeNotification`, con tests).
+- **Campana:** `NotificationBell`, en el servidor, da el contador inicial. `BellButton` + `useUnreadNotifications` se suscriben a Realtime.
+  - Tras abrir `/notifications` se hace `router.refresh()`. La campana lleva `key={count}`, así que se remonta con 0.
+- **`/notifications`:**
+  - se renderiza solo en el cliente (`ClientOnly`) porque "Hoy/Ayer" y "hace 5 min" dependen de la zona y del reloj del navegador;
+  - paginación por cursor `created_at`;
+  - "Borrar leídas".
+- **Banners de inicio:** `homeBanners()` (función pura con tests) + `HomeBanners`.
+- **Emails:** `email.ts` + `email-template.ts`.
+  - Un envío por destinatario: nadie ve los correos de los demás.
+  - El nombre del grupo se escapa en el HTML.
+  - Sin `RESEND_API_KEY` solo se registra en el log.
+  - Sin `EMAIL_FROM` se usa `onboarding@resend.dev`, que solo entrega al dueño de la cuenta de Resend.
+- **Cron:** `/api/cron/daily` compara el secreto con `timingSafeEqual`; `vercel.json` lo programa a las 09:00 UTC.
+
 ---
 
 ## 1. Catálogo de notificaciones

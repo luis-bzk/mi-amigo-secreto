@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { UserMenu } from '@/features/auth/components/UserMenu';
+import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import styles from './layout.module.css';
 
 // Protected area. proxy.ts redirects anonymous users to /login; every page also reads the
@@ -11,9 +12,14 @@ export default function AppLayout({ children }: LayoutProps<'/'>) {
     <>
       <AppHeader
         actions={
-          <Suspense fallback={<span className={styles.avatarFallback} />}>
-            <UserMenu />
-          </Suspense>
+          <>
+            <Suspense fallback={<span className={styles.bellFallback} />}>
+              <NotificationBell />
+            </Suspense>
+            <Suspense fallback={<span className={styles.avatarFallback} />}>
+              <UserMenu />
+            </Suspense>
+          </>
         }
       />
       {children}
