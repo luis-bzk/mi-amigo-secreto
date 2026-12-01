@@ -7,7 +7,8 @@ export function LandingFooter() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <p className={styles.brand}>{SITE_NAME}</p>
-        <nav aria-label="Legal" className={styles.links}>
+        <nav aria-label="Enlaces" className={styles.links}>
+          <Link href="/guias">Guías</Link>
           <Link href="/privacidad">Privacidad</Link>
           <Link href="/terminos">Términos</Link>
           <Link href="/login">Entrar</Link>

@@ -1,0 +1,1 @@
+export { GuideStructuredData } from './GuideStructuredData';

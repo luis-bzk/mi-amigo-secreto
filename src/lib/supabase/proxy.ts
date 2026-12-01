@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { GUIDES } from '@/features/guides/content';
 import { publicEnv } from '@/lib/env';
 import type { Database } from '@/types/database';
 
@@ -10,6 +11,7 @@ const PUBLIC_PREFIXES = [
   '/privacidad',
   '/terminos',
   '/bienvenida',
+  '/guias',
   '/api/cron/',
   '/dev/',
   // Metadata routes (served without a file extension, so the matcher lets them through).
@@ -20,6 +22,16 @@ const PUBLIC_PREFIXES = [
 
 // Public home page shown at "/" to visitors without a session (and to search engines).
 const LANDING_PATH = '/bienvenida';
+
+// Guides are static pages. An unknown slug must answer a real 404 (with Cache Components the
+// page would already be streaming with status 200): rewrite it to a path no route matches.
+const GUIDE_SLUGS = new Set(GUIDES.map((guide) => guide.slug));
+const NOT_FOUND_PATH = '/__no-encontrado';
+
+function isUnknownGuide(pathname: string) {
+  const match = /^\/guias\/([^/]+)\/?$/.exec(pathname);
+  return match !== null && !GUIDE_SLUGS.has(match[1]);
+}
 
 function isPublicPath(pathname: string) {
   return PUBLIC_PREFIXES.some(
@@ -71,6 +83,12 @@ export async function updateSession(request: NextRequest) {
     });
     return redirect;
   };
+
+  if (isUnknownGuide(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = NOT_FOUND_PATH;
+    return NextResponse.rewrite(url, { request });
+  }
 
   // "/" is the landing page for anonymous visitors and the app for signed-in users.
   // A rewrite (not a redirect) keeps the URL at "/", which is what Google indexes.

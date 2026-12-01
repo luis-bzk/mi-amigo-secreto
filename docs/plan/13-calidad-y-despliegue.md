@@ -54,12 +54,16 @@ Tests, revisión de seguridad y publicación en Vercel con un proyecto de Supaba
 - [ ] Toda Server Action valida el usuario y la entrada con zod.
 - [ ] No hay `dangerouslySetInnerHTML`.
 - [ ] `safeNext` se usa en el callback y en el login.
-- [ ] Cabeceras de seguridad en `next.config.ts` (`headers()`):
+- [x] Cabeceras de seguridad en `next.config.ts` (`headers()`), en todas las rutas:
   - `X-Frame-Options: DENY`;
-  - `Referrer-Policy: strict-origin-when-cross-origin`;
   - `X-Content-Type-Options: nosniff`;
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`;
-  - una `Content-Security-Policy` básica que permita `self`, el dominio de Supabase (https y wss para Realtime), `lh3.googleusercontent.com` (avatares) y las fuentes. Si usas `next/font`, las fuentes se sirven desde el propio dominio.
+  - `Referrer-Policy: strict-origin-when-cross-origin` (los enlaces de invitación llevan un token);
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`;
+  - `Strict-Transport-Security: max-age=63072000; includeSubDomains`.
+- [ ] **CSP:** hoy en modo `Content-Security-Policy-Report-Only`, que no bloquea nada. Permite `self`, Supabase (`https` + `wss` para Realtime), los avatares de Google (`lh3.googleusercontent.com`) y los scripts inline de Next. Para activarla:
+  1. En `https://secreamigo.com`, abre DevTools → *Console* y recorre: landing, login con Google, crear grupo, sala (con la campana), sortear, revelar y cuenta.
+  2. Si no aparece ningún aviso `Content Security Policy` **nuevo**, en `next.config.ts` cambia la clave `'Content-Security-Policy-Report-Only'` por `'Content-Security-Policy'`, haz push y vuelve a probar el login.
+  - Aviso conocido e inofensivo: en `/login` salen 2 avisos `unsafe-eval`. Son de zod, que prueba `Function("")` dentro de un `try/catch` para ir más rápido; con la CSP activa usa el modo normal. **No** añadas `'unsafe-eval'`.
 - [ ] El enlace de invitación usa un token de 48 caracteres hex, no el id del grupo.
 - [ ] Los mensajes de error no revelan si un grupo existe a quien no tiene acceso.
 
@@ -346,8 +350,12 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 | Imagen al compartir | `src/app/opengraph-image.png` (1200×630) | Vista previa en WhatsApp, Facebook y X |
 | Datos estructurados | `StructuredData` (JSON-LD) | Google entiende que es una app web gratuita y lee las preguntas frecuentes |
 | Iconos y manifest | `src/app/icon.svg`, `apple-icon.png`, `manifest.ts` | Pestaña, "añadir a pantalla de inicio" |
+| Guías (contenido) | `/guias` + 4 artículos (`src/features/guides/content.ts`) | Búsquedas concretas con menos competencia: reglas, ideas de regalos, a distancia, amigo invisible. Enlazadas desde la landing y en el sitemap |
+| 404 de verdad | `src/app/not-found.tsx` + proxy para guías inexistentes | Google penaliza los "soft 404" (página de error con estado 200) |
 
-Para cambiar textos de la landing (y del FAQ que lee Google), edita **solo** `content.ts`.
+Para cambiar textos de la landing (y del FAQ que lee Google), edita **solo** `src/features/landing/content.ts`.
+
+**Añadir una guía nueva:** añade un objeto al array `GUIDES` en `src/features/guides/content.ts` (slug, título, descripción, secciones). Página, sitemap, enlaces internos y datos estructurados salen solos. El test `content.test.ts` vigila que título y descripción tengan el largo que muestra Google. Lo ideal es publicar las guías de temporada en **septiembre–octubre**, antes del pico de búsquedas de noviembre y diciembre.
 
 **Lo que haces tú, una vez, con el dominio ya funcionando:**
 1. **Google Search Console:** https://search.google.com/search-console → *Add property* → **Domain** → `secreamigo.com`.

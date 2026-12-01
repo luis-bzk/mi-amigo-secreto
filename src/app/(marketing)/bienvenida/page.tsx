@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import { FaqList } from '@/features/landing/components/FaqList';
 import { FeatureGrid } from '@/features/landing/components/FeatureGrid';
+import { GuideList } from '@/features/guides/components/GuideList';
 import { FinalCta } from '@/features/landing/components/FinalCta';
 import { HowItWorks } from '@/features/landing/components/HowItWorks';
-import { LandingFooter } from '@/features/landing/components/LandingFooter';
-import { LandingHeader } from '@/features/landing/components/LandingHeader';
 import { LandingHero } from '@/features/landing/components/LandingHero';
 import { StructuredData } from '@/features/landing/components/StructuredData';
 import { SEO } from '@/features/landing/content';
-import styles from './page.module.css';
+import styles from '../marketing.module.css';
 
 // Public home page. Visitors WITHOUT a session (and search engines) get it at "/":
 // proxy.ts rewrites "/" here, so the canonical URL is "/". Signed-in users get their groups.
@@ -26,15 +25,14 @@ export default function LandingPage() {
   return (
     <>
       <StructuredData />
-      <LandingHeader />
       <main className={styles.main}>
         <LandingHero />
         <HowItWorks />
         <FeatureGrid />
+        <GuideList title="Guías para tu amigo secreto" />
         <FaqList />
         <FinalCta />
       </main>
-      <LandingFooter />
     </>
   );
 }
