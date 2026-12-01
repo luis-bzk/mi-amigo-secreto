@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Felt table -->
+  <rect width="512" height="512" rx="104" fill="#12291f"/>
+  <g transform="rotate(-8 256 266)">
+    <!-- Hard shadow (no blur) -->
+    <rect x="166" y="132" width="208" height="292" rx="26" fill="#0b1a13"/>
+    <!-- Card -->
+    <rect x="152" y="118" width="208" height="292" rx="26" fill="#fffdf8" stroke="#1a1a17" stroke-width="12"/>
+    <!-- Heart -->
+    <path d="M256 344 C 196 304, 176 268, 196 240 C 214 216, 246 222, 256 246 C 266 222, 298 216, 316 240 C 336 268, 316 304, 256 344 Z"
+          fill="#c8312a" stroke="#1a1a17" stroke-width="10" stroke-linejoin="round"/>
+    <!-- Bow on top -->
+    <path d="M256 118 C 222 82, 184 88, 192 118 C 184 148, 222 154, 256 118 Z" fill="#c8312a" stroke="#1a1a17" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M256 118 C 290 82, 328 88, 320 118 C 328 148, 290 154, 256 118 Z" fill="#c8312a" stroke="#1a1a17" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="240" y="102" width="32" height="32" rx="8" fill="#c8312a" stroke="#1a1a17" stroke-width="10"/>
+  </g>
+</svg>
