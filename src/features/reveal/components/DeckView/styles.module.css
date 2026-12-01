@@ -1,0 +1,68 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+  padding-top: var(--space-m);
+}
+
+.title {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-tight);
+  text-align: center;
+}
+
+/* Extra room below the deck so the pulled card and the hint have space to travel. */
+.table {
+  position: relative;
+  width: 48%;
+  max-width: calc(var(--content-max) * 0.46);
+  aspect-ratio: var(--card-ratio);
+  margin-bottom: var(--space-xl);
+}
+
+.deck {
+  position: absolute;
+  inset: 0;
+}
+
+.topCard {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  cursor: grab;
+  touch-action: none;
+}
+
+.topCard:active {
+  cursor: grabbing;
+}
+
+.staticHint {
+  display: none;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent);
+}
+
+@media (--reduced-motion) {
+  .staticHint {
+    display: inline-flex;
+  }
+}
+
+.staticHint svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.action {
+  display: grid;
+  width: 100%;
+  max-width: var(--modal-max-w);
+}

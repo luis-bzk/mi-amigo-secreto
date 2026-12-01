@@ -1,1 +1,0 @@
-export { DrawnPlaceholder } from './DrawnPlaceholder';

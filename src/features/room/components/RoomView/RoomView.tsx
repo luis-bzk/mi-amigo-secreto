@@ -1,7 +1,7 @@
 import { JoinedToast } from '@/features/invites/components/JoinedToast';
+import { RevealArea } from '@/features/reveal/components/RevealArea';
 import { roomBanner } from '../../banner';
 import { getRoom } from '../../queries';
-import { DrawnPlaceholder } from '../DrawnPlaceholder';
 import { GroupInfoStrip } from '../GroupInfoStrip';
 import { GroupMenu } from '../GroupMenu';
 import { RoomHeader } from '../RoomHeader';
@@ -50,7 +50,7 @@ export async function RoomView({ params, searchParams }: RoomViewProps) {
           />
         </>
       ) : (
-        <DrawnPlaceholder finished={group.status === 'finished'} />
+        <RevealArea group={group} members={members} me={me} />
       )}
     </div>
   );

@@ -6,6 +6,24 @@ Tras el sorteo, cada participante ve la baraja, saca una carta arrastrándola ha
 ## Prerrequisitos
 - Fase 09 completa.
 
+## ✅ Estado: implementada (30-nov-2026)
+
+Todo vive en `src/features/reveal/`.
+
+- **Máquina de estados:** `state.ts` (reducer puro con tests) y `useRevealFlow`.
+  - Estados: `shuffling → deck → pulling → revealed`.
+  - El giro ocurre dentro de `pulling` en cuanto llega el amigo.
+- **Servidor:** `RevealArea` decide la vista.
+  - Si ya revelé: `RevealedView` renderizada en el servidor con `getSecretFriend` (que es idempotente).
+  - Si no: `RevealFlow` en el cliente, con `key={drawCount}` para que un re-sorteo empiece de cero.
+- **`revealAssignment` no llama a `revalidatePath`.** Refrescar la sala cortaría la animación; la siguiente visita ya pinta la carta desde el servidor.
+- **Tiempo de espera:** `withTimeout` de 8 s (`src/lib/async.ts`). Una respuesta tardía después del error también se acepta.
+- **Reduced motion:**
+  - El dedo animado y el texto fijo "Desliza la carta hacia abajo" se alternan por **CSS** (`@media (--reduced-motion)`), no por JS, para evitar errores de hidratación.
+  - `MotionConfig reducedMotion="user"` apaga las transformaciones.
+- **Baraja a la esquina:** usa `layoutId` compartido (`DECK_LAYOUT_ID`) entre `DeckView`, `PokerReveal` y `RevealedView`.
+- **Demo sin servidor:** en `/dev/ui`, sección "Revelado", con opción de simular un fallo.
+
 ---
 
 ## 1. Máquina de estados de la vista

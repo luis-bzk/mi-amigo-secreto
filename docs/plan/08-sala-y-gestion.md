@@ -13,7 +13,7 @@ Notas:
 - **Nombre bloqueado tras el sorteo.** Se marca `readOnly`, no `disabled`, porque react-hook-form envía los campos `disabled` como `undefined`.
 - **Editar grupo.** Se monta solo en el cliente (`ClientOnly`): las fechas se muestran en la zona horaria del navegador.
 - **Pendiente para la fase 09:** el botón "Iniciar sorteo", "Estado de las cartas" y "Repetir sorteo".
-- **Pendiente para la fase 10:** la vista del grupo sorteado. Hoy se muestra `DrawnPlaceholder`.
+- La vista del grupo sorteado llegó en la fase 10 (`RevealArea`); `DrawnPlaceholder` se eliminó.
 - **Realtime de miembros: pospuesto.** La sala se actualiza al navegar o recargar.
 
 ---

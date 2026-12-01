@@ -26,7 +26,7 @@ export const getRoom = cache(async (groupId: string): Promise<Room> => {
     supabase
       .from('groups')
       .select(
-        'id, name, description, event_at, join_deadline, location, budget_min, budget_max, currency, max_members, status, owner_id, draw_count',
+        'id, name, description, event_at, join_deadline, location, budget_min, budget_max, currency, max_members, status, owner_id, draw_count, drawn_at',
       )
       .eq('id', groupId)
       .maybeSingle(),
@@ -61,6 +61,7 @@ export const getRoom = cache(async (groupId: string): Promise<Room> => {
       status,
       ownerId: group.owner_id,
       drawCount: group.draw_count,
+      drawnAt: group.drawn_at,
     },
     members: (membersResult.data ?? []).map((member) => ({
       userId: member.user_id,

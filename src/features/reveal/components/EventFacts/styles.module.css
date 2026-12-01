@@ -1,0 +1,37 @@
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-xs);
+  width: 100%;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+  padding: var(--space-xs) var(--space-s);
+  border: var(--border-subtle);
+  border-radius: var(--radius-m);
+}
+
+.fact dt {
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+/* "Entrega" carries the long date: give it the whole row. */
+.fact:first-child {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,49 @@
+.hint {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-deck);
+  pointer-events: none;
+}
+
+/* The fixed "Desliza la carta hacia abajo" text in DeckView takes over. */
+@media (--reduced-motion) {
+  .hint {
+    display: none;
+  }
+}
+
+.ghost {
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--color-card-face);
+  border-radius: var(--radius-m);
+  background-color: var(--color-card-face);
+}
+
+.finger {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--space-3xl);
+  height: var(--space-3xl);
+  margin-left: calc(var(--space-3xl) / -2);
+}
+
+.touch {
+  position: absolute;
+  inset: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-card-face);
+  opacity: 0.45;
+}
+
+.icon {
+  position: relative;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  color: var(--color-ink);
+  fill: var(--color-card-face);
+  stroke-width: 1.75;
+}

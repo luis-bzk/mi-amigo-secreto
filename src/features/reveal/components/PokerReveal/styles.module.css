@@ -1,0 +1,70 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xl);
+  padding-top: var(--space-3xl);
+}
+
+/* Same box as the deck in DeckView, so the card leaves from where it was. */
+.table {
+  position: relative;
+  width: 48%;
+  max-width: calc(var(--content-max) * 0.46);
+  aspect-ratio: var(--card-ratio);
+  perspective: 1200px;
+}
+
+.deck {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+}
+
+.lift,
+.float,
+.flipper {
+  position: absolute;
+  inset: 0;
+}
+
+.lift {
+  z-index: var(--z-raised);
+}
+
+.flipper {
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-m);
+  background-color: var(--color-card-face);
+  backface-visibility: hidden;
+}
+
+.back {
+  background-color: transparent;
+  transform: rotateY(180deg);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--button-h);
+  text-align: center;
+}
+
+.caption {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  color: var(--color-accent);
+}
+
+.error {
+  font-size: var(--fs-s);
+  color: var(--color-error);
+}

@@ -1,0 +1,39 @@
+/* Starts at the top edge of the card: pieces pop up from behind it and fall over the table. */
+.burst {
+  position: absolute;
+  top: var(--space-l);
+  left: 50%;
+  z-index: var(--z-deck);
+  pointer-events: none;
+}
+
+.leaf,
+.berry {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+.leaf {
+  width: var(--space-l);
+  height: var(--space-l);
+  margin: calc(var(--space-l) / -2) 0 0 calc(var(--space-l) / -2);
+  fill: var(--color-holly);
+}
+
+.berry {
+  width: var(--space-s);
+  height: var(--space-s);
+  margin: calc(var(--space-s) / -2) 0 0 calc(var(--space-s) / -2);
+  fill: var(--color-berry);
+}
+
+.shape {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}

@@ -17,7 +17,7 @@ El organizador inicia el sorteo; el servidor asigna de forma segura y la pantall
 - **Re-sorteo:** desde el menú, con 2 diálogos y escribiendo el nombre del grupo. Límite de 4 sorteos en total.
 - **Pendiente:**
   - emails del sorteo: fase 11;
-  - "Estado de las cartas" y el banner "el sorteo se repitió": fase 10.
+  - "Estado de las cartas" y el banner "el sorteo se repitió": hechos en la fase 10.
 
 ## Regla de oro
 **La animación es decorativa.** El resultado lo decide `draw_group` en Postgres **antes** de animar. El navegador nunca recibe asignaciones ajenas, ni siquiera el del organizador.

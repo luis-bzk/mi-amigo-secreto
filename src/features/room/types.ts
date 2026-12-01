@@ -18,6 +18,8 @@ export type RoomGroup = {
   status: GroupStatus;
   ownerId: string;
   drawCount: number;
+  /** When the last draw (or redraw) happened. */
+  drawnAt: string | null;
 };
 
 // What everyone at the table can see about a card: name and suit only (RLS).

@@ -1,0 +1,56 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  width: 100%;
+}
+
+.eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* The deck that was in the middle of the table, now resting in the corner. */
+.miniDeck {
+  flex-shrink: 0;
+  width: var(--space-2xl);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  z-index: var(--z-raised);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.secret {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--fs-s);
+  color: var(--color-text-muted);
+}
+
+.secret svg {
+  width: var(--icon-s);
+  height: var(--icon-s);
+}

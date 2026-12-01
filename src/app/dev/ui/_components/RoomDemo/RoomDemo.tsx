@@ -21,6 +21,7 @@ const GROUP: RoomGroup = {
   status: 'open',
   ownerId: 'u1',
   drawCount: 0,
+  drawnAt: null,
 };
 
 const NAMES = [
