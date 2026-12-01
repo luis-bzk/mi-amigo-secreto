@@ -5,7 +5,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { InviteLanding } from '@/features/invites/components/InviteLanding';
 
 export const metadata: Metadata = {
-  title: 'Invitación · Amigo Secreto',
+  title: 'Invitación',
   // Invite links are private: keep them out of search engines and link previews' caches.
   robots: { index: false, follow: false },
 };

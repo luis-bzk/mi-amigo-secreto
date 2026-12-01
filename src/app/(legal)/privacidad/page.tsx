@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacidad · Amigo Secreto',
+  alternates: { canonical: '/privacidad' },
+  title: 'Privacidad',
   description: 'Qué datos guarda Amigo Secreto, quién los ve y cómo borrarlos.',
 };
 

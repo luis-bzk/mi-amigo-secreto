@@ -6,7 +6,7 @@ import { JoinByCodeLoader } from '@/features/invites/components/JoinByCodeLoader
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Unirme con código · Amigo Secreto',
+  title: 'Unirme con código',
 };
 
 export default function JoinPage() {

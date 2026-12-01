@@ -6,7 +6,7 @@ import { EditGroupLoader } from '@/features/groups/components/EditGroupLoader';
 import styles from '../page-header.module.css';
 
 export const metadata: Metadata = {
-  title: 'Editar grupo · Amigo Secreto',
+  title: 'Editar grupo',
 };
 
 export default function EditGroupPage({ params }: PageProps<'/groups/[groupId]/edit'>) {

@@ -11,6 +11,7 @@
   --fs-xl: 1.25rem; /* 20 */
   --fs-2xl: 1.75rem; /* 28 */
   --fs-3xl: 2.5rem; /* 40 */
+  --fs-4xl: 3.5rem; /* 56, landing headline on desktop */
 
   --fw-regular: 400;
   --fw-medium: 500;

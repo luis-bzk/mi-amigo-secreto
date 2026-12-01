@@ -6,7 +6,7 @@ import { NotificationCenter } from '@/features/notifications/components/Notifica
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Notificaciones · Amigo Secreto',
+  title: 'Notificaciones',
 };
 
 export default function NotificationsPage() {

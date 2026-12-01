@@ -1,0 +1,23 @@
+.header {
+  border-bottom: var(--border-subtle);
+  background-color: var(--color-bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  max-width: var(--landing-max);
+  min-height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: var(--fw-heavy);
+  color: var(--color-text);
+  text-decoration: none;
+}

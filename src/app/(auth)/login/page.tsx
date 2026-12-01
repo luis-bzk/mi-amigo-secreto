@@ -5,7 +5,9 @@ import { LoginPanel } from '@/features/auth/components/LoginPanel';
 import styles from './styles.module.css';
 
 export const metadata: Metadata = {
-  title: 'Iniciar sesión · Amigo Secreto',
+  title: 'Iniciar sesión',
+  // The public home page (/) is the one to rank; the login adds nothing for search.
+  robots: { index: false, follow: true },
 };
 
 export default function LoginPage({ searchParams }: PageProps<'/login'>) {

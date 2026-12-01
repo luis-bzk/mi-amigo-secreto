@@ -4,7 +4,22 @@ import { publicEnv } from '@/lib/env';
 import type { Database } from '@/types/database';
 
 // Routes reachable without a session.
-const PUBLIC_PREFIXES = ['/login', '/auth/', '/privacidad', '/terminos', '/api/cron/', '/dev/'];
+const PUBLIC_PREFIXES = [
+  '/login',
+  '/auth/',
+  '/privacidad',
+  '/terminos',
+  '/bienvenida',
+  '/api/cron/',
+  '/dev/',
+  // Metadata routes (served without a file extension, so the matcher lets them through).
+  '/manifest.webmanifest',
+  '/opengraph-image',
+  '/twitter-image',
+];
+
+// Public home page shown at "/" to visitors without a session (and to search engines).
+const LANDING_PATH = '/bienvenida';
 
 function isPublicPath(pathname: string) {
   return PUBLIC_PREFIXES.some(
@@ -56,6 +71,16 @@ export async function updateSession(request: NextRequest) {
     });
     return redirect;
   };
+
+  // "/" is the landing page for anonymous visitors and the app for signed-in users.
+  // A rewrite (not a redirect) keeps the URL at "/", which is what Google indexes.
+  if (!isSignedIn && pathname === '/') {
+    const url = request.nextUrl.clone();
+    url.pathname = LANDING_PATH;
+    const rewrite = NextResponse.rewrite(url, { request });
+    response.cookies.getAll().forEach((cookie) => rewrite.cookies.set(cookie));
+    return rewrite;
+  }
 
   if (!isSignedIn && !isPublicPath(pathname)) {
     return redirectTo(`/login?next=${encodeURIComponent(`${pathname}${search}`)}`);

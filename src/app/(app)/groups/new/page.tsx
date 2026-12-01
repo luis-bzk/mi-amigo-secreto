@@ -5,7 +5,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { NewGroupForm } from '@/features/groups/components/NewGroupForm';
 
 export const metadata: Metadata = {
-  title: 'Crear grupo · Amigo Secreto',
+  title: 'Crear grupo',
 };
 
 export default function NewGroupPage() {

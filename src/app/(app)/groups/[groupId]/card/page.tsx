@@ -6,7 +6,7 @@ import { EditCardLoader } from '@/features/members/components/EditCardLoader';
 import styles from '../page-header.module.css';
 
 export const metadata: Metadata = {
-  title: 'Mi carta · Amigo Secreto',
+  title: 'Mi carta',
 };
 
 export default function EditCardPage({ params }: PageProps<'/groups/[groupId]/card'>) {

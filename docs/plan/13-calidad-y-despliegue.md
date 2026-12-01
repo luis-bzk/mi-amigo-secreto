@@ -332,6 +332,35 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    - Google Cloud: *Authorized JavaScript origins* y *Branding* (inicio, `/privacidad`, `/terminos` y *Authorized domains* con `tudominio.com`).
 5. Prueba el login completo en `https://tudominio.com`.
 
+### 4.6 SEO: que Google te encuentre
+
+**Lo que ya hace el código** (no tienes que tocar nada):
+
+| Qué | Dónde | Para qué |
+|---|---|---|
+| Landing pública en `/` | `src/app/(marketing)/bienvenida` + reescritura en `src/lib/supabase/proxy.ts` | Sin sesión (Google incluido), `/` muestra la landing. Con sesión, tus grupos. La URL indexada siempre es `/` |
+| Título, descripción y palabras clave | `src/features/landing/content.ts` (`SEO`) | Lo que sale en los resultados de Google |
+| `robots.txt` | `src/app/robots.ts` | Permite `/`, `/privacidad` y `/terminos`; bloquea todo lo privado (grupos, invitaciones, cuenta…) |
+| `sitemap.xml` | `src/app/sitemap.ts` | Lista de páginas públicas para Google |
+| `noindex` | `src/app/(app)/layout.tsx` y `/login` | Las páginas privadas nunca salen en Google |
+| Imagen al compartir | `src/app/opengraph-image.png` (1200×630) | Vista previa en WhatsApp, Facebook y X |
+| Datos estructurados | `StructuredData` (JSON-LD) | Google entiende que es una app web gratuita y lee las preguntas frecuentes |
+| Iconos y manifest | `src/app/icon.svg`, `apple-icon.png`, `manifest.ts` | Pestaña, "añadir a pantalla de inicio" |
+
+Para cambiar textos de la landing (y del FAQ que lee Google), edita **solo** `content.ts`.
+
+**Lo que haces tú, una vez, con el dominio ya funcionando:**
+1. **Google Search Console:** https://search.google.com/search-console → *Add property* → **Domain** → `secreamigo.com`.
+   - Te da un registro **TXT** → Cloudflare → *DNS → Add record* → Type `TXT`, Name `@`, Content el valor → *Save* → vuelve y pulsa *Verify*.
+   - Es la misma verificación que pide Google para el logo (4.2-G): se hace una sola vez.
+2. **Enviar el sitemap:** Search Console → *Sitemaps* → escribe `sitemap.xml` → *Submit*. Debe quedar en "Success".
+3. **Pedir la indexación de la portada:** Search Console → arriba, *URL inspection* → pega `https://secreamigo.com/` → **Request indexing**.
+4. **Comprobar los datos estructurados:** https://search.google.com/test/rich-results → pega tu URL. Debe detectar *FAQ* y *Software App* sin errores.
+5. **Comprobar la vista previa al compartir:** pega el enlace en un chat de WhatsApp contigo mismo. Debe salir la imagen de las cartas con el título. Si sale una versión vieja, WhatsApp la tiene en caché unas horas.
+6. **Velocidad:** https://pagespeed.web.dev → tu URL → objetivo: verde en las 4 métricas en móvil.
+
+**Qué esperar:** Google tarda de unos días a unas semanas en indexar un dominio nuevo. Los primeros días, busca `site:secreamigo.com` para ver qué ha indexado. Lo que más ayuda después es que la gente comparta el enlace (cada invitación por WhatsApp es un enlace a tu dominio).
+
 ## 5. Checklist de lanzamiento
 - [ ] Flujo completo en producción con 3 cuentas reales de Google: crear, invitar (enlace y código), unirse, expulsar, sortear, revelar y notificaciones.
 - [ ] Probado en iOS Safari y Android Chrome.

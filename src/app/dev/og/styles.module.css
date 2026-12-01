@@ -1,0 +1,51 @@
+/* Exactly 1200×630: the Open Graph image size. */
+.frame {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: var(--space-xl);
+  width: 1200px;
+  height: 630px;
+  padding: var(--space-3xl);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.eyebrow {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: calc(var(--fs-4xl) * 1.15);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.lead {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  color: var(--color-text-muted);
+}
+
+.brand {
+  margin-top: var(--space-m);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-heavy);
+}
+
+.visual {
+  transform: scale(1.35);
+}

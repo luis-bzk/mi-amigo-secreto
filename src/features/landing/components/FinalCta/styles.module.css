@@ -1,0 +1,23 @@
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  margin: var(--space-2xl) 0;
+  padding: var(--space-xl) var(--space-l);
+  border: var(--border-ink);
+  border-radius: var(--radius-sheet);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lifted);
+  text-align: center;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-heavy);
+  line-height: var(--lh-tight);
+}
+
+.text {
+  color: var(--color-text-muted);
+}

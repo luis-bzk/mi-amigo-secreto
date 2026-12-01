@@ -5,7 +5,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { AccountView } from '@/features/account/components/AccountView';
 
 export const metadata: Metadata = {
-  title: 'Mi cuenta · Amigo Secreto',
+  title: 'Mi cuenta',
 };
 
 export default function AccountPage() {

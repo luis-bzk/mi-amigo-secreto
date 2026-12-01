@@ -1,0 +1,29 @@
+.footer {
+  border-top: var(--border-subtle);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  max-width: var(--landing-max);
+  margin: 0 auto;
+  padding: var(--space-l) var(--gutter);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: var(--fw-heavy);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-m);
+  font-size: var(--fs-s);
+}
+
+.links a {
+  color: var(--color-text-muted);
+}

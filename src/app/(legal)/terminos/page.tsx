@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Términos · Amigo Secreto',
+  alternates: { canonical: '/terminos' },
+  title: 'Términos',
   description: 'Condiciones de uso de Amigo Secreto.',
 };
 
