@@ -1,3 +1,4 @@
+import { toSizeFields } from '@/features/members/sizes';
 import type { Database } from '@/types/database';
 import type { InviteReason, InvitePreview } from './types';
 
@@ -32,6 +33,7 @@ export function toInvitePreview(row: PreviewRow | undefined): InvitePreview {
       budgetMin: row.budget_min,
       budgetMax: row.budget_max,
       currency: row.currency,
+      sizeFields: toSizeFields(row.size_fields),
     },
   };
 }

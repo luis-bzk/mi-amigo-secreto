@@ -1,0 +1,83 @@
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+  padding-top: var(--space-2xs);
+}
+
+/* Paper tile; selected = cranberry fill + check mark (never color alone). */
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xs);
+  min-width: 0;
+  padding: var(--space-s) var(--space-2xs);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  color: var(--color-surface-text);
+  box-shadow: var(--shadow-press);
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option[aria-pressed='true'] {
+  background-color: var(--color-action);
+  color: var(--color-action-text);
+}
+
+.option:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.icon {
+  width: var(--space-xl);
+  height: var(--space-xl);
+}
+
+.check {
+  position: absolute;
+  top: var(--space-2xs);
+  right: var(--space-2xs);
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.label {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-heavy);
+}
+
+.examples {
+  font-size: var(--fs-2xs);
+  line-height: var(--lh-snug);
+  opacity: 0.85;
+}

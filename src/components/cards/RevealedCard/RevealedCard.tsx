@@ -6,14 +6,16 @@ import styles from './styles.module.css';
 
 export type RevealedInterest = { id: string; label: string; icon?: ReactNode };
 
+/** One size the group asked for: "Superior · M" with its drawing. */
+export type RevealedSize = { id: string; label: string; value: string; icon?: ReactNode };
+
 type RevealedCardProps = {
   name: string;
   suit: Suit;
   hint: string;
   interests?: RevealedInterest[];
   avoid?: string | null;
-  clothingSize?: string | null;
-  shoeSize?: string | null;
+  sizes?: RevealedSize[];
   className?: string;
 };
 
@@ -24,12 +26,10 @@ export function RevealedCard({
   hint,
   interests = [],
   avoid,
-  clothingSize,
-  shoeSize,
+  sizes = [],
   className,
 }: RevealedCardProps) {
   const initial = name.trim().charAt(0).toUpperCase();
-  const sizes = [clothingSize, shoeSize].filter(Boolean).join(' · ');
   const suitClass = isRedSuit(suit) ? styles.red : styles.green;
 
   return (
@@ -61,7 +61,7 @@ export function RevealedCard({
           </ul>
         )}
 
-        {(avoid || sizes) && (
+        {(avoid || sizes.length > 0) && (
           <dl className={styles.details}>
             {avoid && (
               <div className={styles.detail}>
@@ -69,12 +69,15 @@ export function RevealedCard({
                 <dd>{avoid}</dd>
               </div>
             )}
-            {sizes && (
-              <div className={styles.detail}>
-                <dt>Talla</dt>
-                <dd>{sizes}</dd>
+            {sizes.map((size) => (
+              <div key={size.id} className={styles.detail}>
+                <dt className={styles.sizeLabel}>
+                  {size.icon}
+                  {size.label}
+                </dt>
+                <dd>{size.value}</dd>
               </div>
-            )}
+            ))}
           </dl>
         )}
 

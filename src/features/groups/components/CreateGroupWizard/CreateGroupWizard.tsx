@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowLeft, ArrowRight, Gift, TriangleAlert } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition, type FormEvent } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import type { z } from 'zod';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
@@ -47,14 +47,18 @@ export function CreateGroupWizard({ defaultDisplayName }: CreateGroupWizardProps
       joinDeadline: '',
       currency: 'EUR',
       maxMembers: GROUP_LIMITS.members.default,
+      sizeFields: [],
       displayName: defaultDisplayName,
       hint: '',
       interests: [],
       avoid: '',
       clothingSize: '',
+      bottomSize: '',
       shoeSize: '',
     },
   });
+  // The card step asks only for the sizes chosen on the dates step.
+  const sizeFields = useWatch({ control: form.control, name: 'sizeFields' }) ?? [];
 
   const goTo = (next: number) => {
     setStep(next);
@@ -108,7 +112,7 @@ export function CreateGroupWizard({ defaultDisplayName }: CreateGroupWizardProps
             <p className={styles.note}>
               Tú también participas en el sorteo. Esta es tu carta para tu amigo secreto.
             </p>
-            <MemberCardForm />
+            <MemberCardForm sizeFields={sizeFields} />
           </>
         )}
 

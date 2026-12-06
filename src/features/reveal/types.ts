@@ -8,7 +8,9 @@ export type SecretFriend = {
   hint: string;
   interests: InterestId[];
   avoid: string | null;
+  /** Only the sizes the group asks for (null otherwise). */
   clothingSize: string | null;
+  bottomSize: string | null;
   shoeSize: string | null;
 };
 

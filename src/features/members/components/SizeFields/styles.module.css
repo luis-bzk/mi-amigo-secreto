@@ -1,0 +1,43 @@
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* Drawing on the left, aligned with the input (below its label). */
+.row {
+  display: grid;
+  grid-template-columns: var(--touch-min) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-s);
+}
+
+.icon {
+  width: var(--touch-min);
+  height: var(--input-h);
+  padding: var(--space-xs);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  color: var(--color-surface-text);
+}
+
+.input {
+  min-width: 0;
+}

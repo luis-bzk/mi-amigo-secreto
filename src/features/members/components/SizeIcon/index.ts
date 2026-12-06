@@ -1,0 +1,1 @@
+export { SizeIcon } from './SizeIcon';

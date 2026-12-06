@@ -63,6 +63,7 @@ export async function updateGroup(
     p_budget_max: sqlNullable(data.budgetMax),
     p_currency: data.currency,
     p_max_members: data.maxMembers,
+    p_size_fields: data.sizeFields,
   });
   if (error || !status) return failFromDbError(error);
   refreshGroup(data.groupId);
@@ -148,11 +149,13 @@ export async function createGroup(input: CreateGroupInput): Promise<Result<{ gro
     p_budget_max: sqlNullable(data.budgetMax),
     p_currency: data.currency,
     p_max_members: data.maxMembers,
+    p_size_fields: data.sizeFields,
     p_display_name: data.displayName,
     p_hint: data.hint,
     p_interests: data.interests,
     p_avoid: sqlNullable(data.avoid),
     p_clothing_size: sqlNullable(data.clothingSize),
+    p_bottom_size: sqlNullable(data.bottomSize),
     p_shoe_size: sqlNullable(data.shoeSize),
   });
 

@@ -51,6 +51,7 @@ export function EditGroupForm({ group, memberCount }: EditGroupFormProps) {
       budgetMax: group.budgetMax ?? undefined,
       currency: asCurrency(group.currency),
       maxMembers: group.maxMembers,
+      sizeFields: group.sizeFields,
     },
   });
 

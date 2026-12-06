@@ -1,12 +1,13 @@
 'use client';
 
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, useFormContext, useFormState } from 'react-hook-form';
 import { DateTimeField } from '@/components/ui/DateTimeField';
 import { Select } from '@/components/ui/Select';
 import { Stepper } from '@/components/ui/Stepper';
 import { TextField } from '@/components/ui/TextField';
 import { suggestedDeadline } from '@/lib/dates';
 import { CURRENCIES, GROUP_LIMITS, type CreateGroupFormValues } from '../../schemas';
+import { SizeFieldsPicker } from '../SizeFieldsPicker';
 import styles from './styles.module.css';
 
 const CURRENCY_OPTIONS = CURRENCIES.map((code) => ({ value: code, label: code }));
@@ -26,13 +27,10 @@ export function GroupScheduleStep({
   suggestDeadline = true,
   minMembers = GROUP_LIMITS.members.min,
 }: GroupScheduleStepProps) {
-  const {
-    register,
-    control,
-    setValue,
-    getFieldState,
-    formState: { errors },
-  } = useFormContext<CreateGroupFormValues>();
+  const { register, control, setValue, getFieldState } = useFormContext<CreateGroupFormValues>();
+  // useFormState (not formState from the context): react-hook-form mutates formState.errors in
+  // place and the React Compiler would keep a render without the new error messages.
+  const { errors } = useFormState({ control });
 
   const eventField = register('eventAt', {
     // Suggest a deadline while the user has not chosen one.
@@ -82,6 +80,14 @@ export function GroupScheduleStep({
           <Select label="Moneda" options={CURRENCY_OPTIONS} {...register('currency')} />
         </div>
       </fieldset>
+
+      <Controller
+        control={control}
+        name="sizeFields"
+        render={({ field }) => (
+          <SizeFieldsPicker value={field.value ?? []} onChange={field.onChange} />
+        )}
+      />
 
       <Controller
         control={control}

@@ -161,8 +161,11 @@ export default function DevUiPage() {
               { id: 'lectura', label: 'Lectura', icon: <BookOpen aria-hidden="true" /> },
             ]}
             avoid="Chocolate"
-            clothingSize="M"
-            shoeSize="38"
+            sizes={[
+              { id: 'top', label: 'Superior', value: 'M' },
+              { id: 'bottom', label: 'Inferior', value: '32' },
+              { id: 'shoes', label: 'Calzado', value: '38' },
+            ]}
           />
         </div>
       </section>

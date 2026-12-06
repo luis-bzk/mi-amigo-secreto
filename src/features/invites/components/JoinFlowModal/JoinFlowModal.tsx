@@ -48,7 +48,11 @@ export function JoinFlowModal({ group, target, defaultDisplayName, onCancel }: J
             </div>
           </>
         ) : (
-          <JoinCardStep target={target} defaultDisplayName={defaultDisplayName} />
+          <JoinCardStep
+            target={target}
+            defaultDisplayName={defaultDisplayName}
+            sizeFields={group.sizeFields}
+          />
         )}
       </Modal>
 

@@ -1,32 +1,31 @@
 'use client';
 
-import { Controller, useFormContext, useWatch } from 'react-hook-form';
+import { Controller, useFormContext, useWatch, useFormState } from 'react-hook-form';
 import type { Suit } from '@/components/cards/suits';
-import { Select } from '@/components/ui/Select';
 import { TextArea } from '@/components/ui/TextArea';
 import { TextField } from '@/components/ui/TextField';
-import { CLOTHING_SIZES } from '../../interests';
 import { MEMBER_LIMITS, type MemberCardFormValues } from '../../schemas';
+import type { SizeField } from '../../sizes';
 import { CardPreview } from '../CardPreview';
 import { InterestPicker } from '../InterestPicker';
+import { SizeFields } from '../SizeFields';
 import styles from './styles.module.css';
 
 type MemberCardFormProps = {
   suit?: Suit;
   /** After the draw the name can no longer change. */
   nameLocked?: boolean;
+  /** Sizes the organizer asked for (each one required). Empty: no sizes at all. */
+  sizeFields?: readonly SizeField[];
 };
-
-const SIZE_OPTIONS = CLOTHING_SIZES.map((size) => ({ value: size, label: size }));
 
 // "Your card" fields. Must be rendered inside a react-hook-form <FormProvider>
 // whose values include MemberCardFormValues (create group, join group, edit card).
-export function MemberCardForm({ suit, nameLocked = false }: MemberCardFormProps) {
-  const {
-    register,
-    control,
-    formState: { errors },
-  } = useFormContext<MemberCardFormValues>();
+export function MemberCardForm({ suit, nameLocked = false, sizeFields = [] }: MemberCardFormProps) {
+  const { register, control } = useFormContext<MemberCardFormValues>();
+  // useFormState (not formState from the context): react-hook-form mutates formState.errors in
+  // place and the React Compiler would keep a render without the new error messages.
+  const { errors } = useFormState({ control });
   const hint = useWatch({ control, name: 'hint' }) ?? '';
 
   return (
@@ -78,22 +77,7 @@ export function MemberCardForm({ suit, nameLocked = false }: MemberCardFormProps
         {...register('avoid')}
       />
 
-      <div className={styles.sizes}>
-        <Select
-          label="Talla de ropa"
-          placeholder="—"
-          options={SIZE_OPTIONS}
-          error={errors.clothingSize?.message}
-          {...register('clothingSize')}
-        />
-        <TextField
-          label="Talla de calzado"
-          inputMode="decimal"
-          error={errors.shoeSize?.message}
-          maxLength={MEMBER_LIMITS.shoeSize}
-          {...register('shoeSize')}
-        />
-      </div>
+      <SizeFields fields={sizeFields} />
     </div>
   );
 }

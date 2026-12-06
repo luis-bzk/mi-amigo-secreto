@@ -8,6 +8,7 @@ const row = {
   interests: ['plantas', 'inventado', 'cafe'],
   avoid: '  ',
   clothing_size: 'M',
+  bottom_size: '',
   shoe_size: '',
 };
 
@@ -20,6 +21,7 @@ describe('toSecretFriend', () => {
       interests: ['plantas', 'cafe'],
       avoid: null,
       clothingSize: 'M',
+      bottomSize: null,
       shoeSize: null,
     });
   });

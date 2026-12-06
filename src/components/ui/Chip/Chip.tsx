@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { Check } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import styles from './styles.module.css';
 
@@ -9,7 +10,8 @@ type ChipProps = ComponentProps<'button'> & {
   surface?: 'table' | 'paper';
 };
 
-// Toggleable chip (interests). For a static label use Badge.
+// Toggleable chip (interests). Selected = cranberry fill + check mark, readable on the green
+// table AND on white sheets/modals (joining happens in a white modal). For a static label use Badge.
 export function Chip({
   selected = false,
   icon,
@@ -28,6 +30,7 @@ export function Chip({
     >
       {icon}
       {children}
+      {selected && <Check className={styles.check} aria-hidden="true" />}
     </button>
   );
 }

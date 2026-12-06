@@ -11,7 +11,8 @@ import { Button } from '@/components/ui/Button';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { useToast } from '@/components/ui/Toast';
 import { updateMyMember } from '../../actions';
-import { memberCardSchema, type MemberCardFormValues, type MemberCardValues } from '../../schemas';
+import { cardSchemaFor, type MemberCardFormValues, type MemberCardValues } from '../../schemas';
+import type { SizeField } from '../../sizes';
 import { MemberCardForm } from '../MemberCardForm';
 import styles from './styles.module.css';
 
@@ -21,16 +22,24 @@ type EditCardFormProps = {
   defaults: MemberCardFormValues;
   /** After the draw the name can no longer change (hints still can). */
   nameLocked: boolean;
+  /** Sizes the group asks for (each one required). */
+  sizeFields: SizeField[];
 };
 
-export function EditCardForm({ groupId, suit, defaults, nameLocked }: EditCardFormProps) {
+export function EditCardForm({
+  groupId,
+  suit,
+  defaults,
+  nameLocked,
+  sizeFields,
+}: EditCardFormProps) {
   const router = useRouter();
   const toast = useToast();
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<MemberCardFormValues, unknown, MemberCardValues>({
-    resolver: zodResolver(memberCardSchema),
+    resolver: zodResolver(cardSchemaFor(sizeFields)),
     mode: 'onTouched',
     defaultValues: defaults,
   });
@@ -53,7 +62,7 @@ export function EditCardForm({ groupId, suit, defaults, nameLocked }: EditCardFo
   return (
     <FormProvider {...form}>
       <form className={styles.form} onSubmit={submit} noValidate>
-        <MemberCardForm suit={suit} nameLocked={nameLocked} />
+        <MemberCardForm suit={suit} nameLocked={nameLocked} sizeFields={sizeFields} />
         {serverError && (
           <Banner tone="warning" icon={<TriangleAlert />}>
             {serverError}

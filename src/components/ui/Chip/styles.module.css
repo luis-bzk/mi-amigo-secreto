@@ -30,9 +30,9 @@
 }
 
 .table.selected {
-  border-color: var(--color-surface);
-  background-color: var(--color-surface);
-  color: var(--color-surface-text);
+  border-color: var(--color-ink);
+  background-color: var(--color-action);
+  color: var(--color-action-text);
 }
 
 .paper {
@@ -42,6 +42,11 @@
 }
 
 .paper.selected {
-  background-color: var(--color-ink);
-  color: var(--color-surface);
+  background-color: var(--color-action);
+  color: var(--color-action-text);
+}
+
+/* The check mark: "selected" is never shown by color alone. */
+.check {
+  margin-left: var(--space-3xs);
 }

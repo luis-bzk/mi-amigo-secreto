@@ -138,6 +138,7 @@ export type Database = {
       group_members: {
         Row: {
           avoid: string | null
+          bottom_size: string | null
           clothing_size: string | null
           display_name: string
           group_id: string
@@ -153,6 +154,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           avoid?: string | null
+          bottom_size?: string | null
           clothing_size?: string | null
           display_name: string
           group_id: string
@@ -167,6 +169,7 @@ export type Database = {
         }
         Update: {
           avoid?: string | null
+          bottom_size?: string | null
           clothing_size?: string | null
           display_name?: string
           group_id?: string
@@ -217,6 +220,7 @@ export type Database = {
           max_members: number
           name: string
           owner_id: string
+          size_fields: string[]
           status: Database["public"]["Enums"]["group_status"]
           effective_status: Database["public"]["Enums"]["group_status"] | null
         }
@@ -241,6 +245,7 @@ export type Database = {
           max_members: number
           name: string
           owner_id: string
+          size_fields?: string[]
           status?: Database["public"]["Enums"]["group_status"]
         }
         Update: {
@@ -263,6 +268,7 @@ export type Database = {
           max_members?: number
           name?: string
           owner_id?: string
+          size_fields?: string[]
           status?: Database["public"]["Enums"]["group_status"]
         }
         Relationships: [
@@ -385,6 +391,7 @@ export type Database = {
       create_group: {
         Args: {
           p_avoid: string
+          p_bottom_size: string
           p_budget_max: number
           p_budget_min: number
           p_clothing_size: string
@@ -399,6 +406,7 @@ export type Database = {
           p_max_members: number
           p_name: string
           p_shoe_size: string
+          p_size_fields: string[]
         }
         Returns: string
       }
@@ -450,6 +458,7 @@ export type Database = {
           name: string
           owner_name: string
           reason: string
+          size_fields: string[]
         }[]
       }
       get_my_groups_impact: {
@@ -463,6 +472,7 @@ export type Database = {
         Args: { p_group_id: string }
         Returns: {
           avoid: string
+          bottom_size: string
           clothing_size: string
           display_name: string
           hint: string
@@ -485,6 +495,7 @@ export type Database = {
       join_group: {
         Args: {
           p_avoid: string
+          p_bottom_size: string
           p_clothing_size: string
           p_code: string
           p_display_name: string
@@ -530,6 +541,7 @@ export type Database = {
           max_members: number
           name: string
           owner_id: string
+          size_fields: string[]
           status: Database["public"]["Enums"]["group_status"]
         }
         SetofOptions: {
@@ -556,6 +568,7 @@ export type Database = {
       }
       normalize_code: { Args: { p_code: string }; Returns: string }
       normalize_display_name: { Args: { p_name: string }; Returns: string }
+      normalize_size_fields: { Args: { p_fields: string[] }; Returns: string[] }
       notify: {
         Args: {
           p_group: string
@@ -582,11 +595,21 @@ export type Database = {
         Args: { p_group_id: string; p_kind: string }
         Returns: undefined
       }
+      require_sizes: {
+        Args: {
+          p_bottom: string
+          p_fields: string[]
+          p_shoes: string
+          p_top: string
+        }
+        Returns: undefined
+      }
       require_uid: { Args: Record<PropertyKey, never>; Returns: string }
       reveal_assignment: {
         Args: { p_group_id: string }
         Returns: {
           avoid: string
+          bottom_size: string
           clothing_size: string
           display_name: string
           hint: string
@@ -624,12 +647,14 @@ export type Database = {
           p_location: string
           p_max_members: number
           p_name: string
+          p_size_fields: string[]
         }
         Returns: Database["public"]["Enums"]["group_status"]
       }
       update_my_member: {
         Args: {
           p_avoid: string
+          p_bottom_size: string
           p_clothing_size: string
           p_display_name: string
           p_group_id: string

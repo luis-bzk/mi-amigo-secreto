@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { memberCardSchema } from '@/features/members/schemas';
+import { addMissingSizeIssues, memberCardSchema } from '@/features/members/schemas';
+import { SIZE_FIELDS } from '@/features/members/sizes';
 
 export const CURRENCIES = ['EUR', 'USD', 'MXN', 'PEN', 'COP', 'ARS', 'CLP'] as const;
 
@@ -42,6 +43,8 @@ const groupBaseShape = {
     .int()
     .min(GROUP_LIMITS.members.min, 'Mínimo 3 participantes')
     .max(GROUP_LIMITS.members.max, 'Máximo 50 participantes'),
+  // Sizes every participant must give (clothes as gifts). Empty: no sizes asked.
+  sizeFields: z.array(z.enum(SIZE_FIELDS)).max(SIZE_FIELDS.length),
 };
 
 type ScheduleFields = {
@@ -107,7 +110,8 @@ export const createGroupFormSchema = z
     joinDeadline: z.string().min(1, 'Elige la fecha límite'),
     ...memberCardSchema.shape,
   })
-  .superRefine(refineSchedule);
+  .superRefine(refineSchedule)
+  .superRefine((data, ctx) => addMissingSizeIssues(data, data.sizeFields, ctx));
 
 // Server Action input: dates already converted to ISO with offset by the client.
 export const createGroupInputSchema = z
@@ -117,7 +121,8 @@ export const createGroupInputSchema = z
     joinDeadline: z.iso.datetime({ offset: true }),
     ...memberCardSchema.shape,
   })
-  .superRefine(refineSchedule);
+  .superRefine(refineSchedule)
+  .superRefine((data, ctx) => addMissingSizeIssues(data, data.sizeFields, ctx));
 
 export type CreateGroupFormValues = z.input<typeof createGroupFormSchema>;
 export type CreateGroupInput = z.input<typeof createGroupInputSchema>;
@@ -148,10 +153,18 @@ export const CREATE_GROUP_STEPS = [
   { title: 'El grupo', fields: ['name', 'description', 'location'] },
   {
     title: 'Fechas y participantes',
-    fields: ['eventAt', 'joinDeadline', 'budgetMin', 'budgetMax', 'currency', 'maxMembers'],
+    fields: [
+      'eventAt',
+      'joinDeadline',
+      'budgetMin',
+      'budgetMax',
+      'currency',
+      'sizeFields',
+      'maxMembers',
+    ],
   },
   {
     title: 'Tu carta',
-    fields: ['displayName', 'hint', 'interests', 'avoid', 'clothingSize', 'shoeSize'],
+    fields: ['displayName', 'hint', 'interests', 'avoid', 'clothingSize', 'bottomSize', 'shoeSize'],
   },
 ] as const satisfies readonly { title: string; fields: readonly (keyof CreateGroupFormValues)[] }[];

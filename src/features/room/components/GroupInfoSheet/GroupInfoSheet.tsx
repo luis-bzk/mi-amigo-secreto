@@ -2,6 +2,7 @@
 
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { LocalDateTime } from '@/components/ui/LocalDateTime';
+import { SIZE_INFO } from '@/features/members/sizes';
 import { formatBudget } from '@/lib/money';
 import type { RoomGroup } from '../../types';
 import styles from './styles.module.css';
@@ -34,6 +35,14 @@ export function GroupInfoSheet({ open, onClose, group, memberCount }: GroupInfoS
         <div className={styles.item}>
           <dt>Presupuesto</dt>
           <dd>{budget ?? 'Sin presupuesto definido'}</dd>
+        </div>
+        <div className={styles.item}>
+          <dt>Tallas</dt>
+          <dd>
+            {group.sizeFields.length > 0
+              ? group.sizeFields.map((field) => SIZE_INFO[field].label).join(', ')
+              : 'No se piden (sin ropa)'}
+          </dd>
         </div>
         <div className={styles.item}>
           <dt>Unirse hasta</dt>

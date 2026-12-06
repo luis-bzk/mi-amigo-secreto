@@ -21,6 +21,7 @@ const GROUP: InviteGroup = {
   budgetMin: 20,
   budgetMax: 30,
   currency: 'EUR',
+  sizeFields: ['top', 'bottom', 'shoes'],
 };
 
 // Visual check only: submitting would call the real server actions.

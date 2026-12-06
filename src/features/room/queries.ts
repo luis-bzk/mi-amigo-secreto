@@ -6,6 +6,7 @@ import { getCurrentUser } from '@/features/auth/queries';
 import { effectiveStatus } from '@/features/groups/status';
 import { getGroupInvite } from '@/features/invites/queries';
 import { CLOTHING_SIZES, INTEREST_IDS, type InterestId } from '@/features/members/interests';
+import { toSizeFields } from '@/features/members/sizes';
 import { createClient } from '@/lib/supabase/server';
 import type { Room } from './types';
 
@@ -26,7 +27,7 @@ export const getRoom = cache(async (groupId: string): Promise<Room> => {
     supabase
       .from('groups')
       .select(
-        'id, name, description, event_at, join_deadline, location, budget_min, budget_max, currency, max_members, status, owner_id, draw_count, drawn_at, closed_reason',
+        'id, name, description, event_at, join_deadline, location, budget_min, budget_max, currency, max_members, status, owner_id, draw_count, drawn_at, closed_reason, size_fields',
       )
       .eq('id', groupId)
       .maybeSingle(),
@@ -60,6 +61,7 @@ export const getRoom = cache(async (groupId: string): Promise<Room> => {
       maxMembers: group.max_members,
       status,
       closedReason: group.closed_reason,
+      sizeFields: toSizeFields(group.size_fields),
       ownerId: group.owner_id,
       drawCount: group.draw_count,
       drawnAt: group.drawn_at,
@@ -83,6 +85,7 @@ export const getRoom = cache(async (groupId: string): Promise<Room> => {
         interests: myRow.interests.filter(isInterest),
         avoid: myRow.avoid ?? '',
         clothingSize: isSize(myRow.clothing_size) ? myRow.clothing_size : '',
+        bottomSize: myRow.bottom_size ?? '',
         shoeSize: myRow.shoe_size ?? '',
       },
     },

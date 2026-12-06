@@ -4,7 +4,9 @@ import { Lock } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Deck } from '@/components/cards/Deck';
 import { RevealedCard } from '@/components/cards/RevealedCard';
+import { SizeIcon } from '@/features/members/components/SizeIcon';
 import { INTERESTS } from '@/features/members/interests';
+import { SIZE_FIELDS, SIZE_INFO } from '@/features/members/sizes';
 import { springs } from '@/lib/motion';
 import { DECK_LAYOUT_ID } from '../../layout';
 import type { EventInfo, SecretFriend } from '../../types';
@@ -24,6 +26,17 @@ export function RevealedView({ friend, event, animated = false }: RevealedViewPr
   const interests = friend.interests.map((id) => {
     const { label, icon: Icon } = INTERESTS[id];
     return { id, label, icon: <Icon aria-hidden="true" /> };
+  });
+  const sizeValues = {
+    top: friend.clothingSize,
+    bottom: friend.bottomSize,
+    shoes: friend.shoeSize,
+  };
+  const sizes = SIZE_FIELDS.flatMap((field) => {
+    const value = sizeValues[field];
+    return value
+      ? [{ id: field, label: SIZE_INFO[field].label, value, icon: <SizeIcon field={field} /> }]
+      : [];
   });
 
   return (
@@ -51,8 +64,7 @@ export function RevealedView({ friend, event, animated = false }: RevealedViewPr
             hint={friend.hint}
             interests={interests}
             avoid={friend.avoid}
-            clothingSize={friend.clothingSize}
-            shoeSize={friend.shoeSize}
+            sizes={sizes}
           />
         </motion.div>
       </div>

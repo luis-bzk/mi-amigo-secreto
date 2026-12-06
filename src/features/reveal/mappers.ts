@@ -17,6 +17,7 @@ export function toSecretFriend(row: FriendRow): SecretFriend {
     interests: (row.interests ?? []).filter(isInterest),
     avoid: orNull(row.avoid),
     clothingSize: orNull(row.clothing_size),
+    bottomSize: orNull(row.bottom_size),
     shoeSize: orNull(row.shoe_size),
   };
 }

@@ -39,7 +39,7 @@ declare v_gid uuid; v_code text; v_token text;
 begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a1');
   v_gid := public.create_group('Navidad Test', null, now() + interval '10 days', now() + interval '5 days',
-    null, 10, 20, 'EUR', 4, 'Ana', 'Me gustan las plantas', array['plantas','cafe'], null, 'M', null);
+    null, 10, 20, 'EUR', 4, '{}'::text[], 'Ana', 'Me gustan las plantas', array['plantas','cafe'], null, null, null, null);
   select join_code, invite_token into v_code, v_token from public.get_group_invite(v_gid);
   perform set_config('test.gid', v_gid::text, true);
   perform set_config('test.code', v_code, true);
@@ -53,7 +53,7 @@ begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a1');
   begin
     perform public.create_group('Mal', null, now() + interval '1 day', now() - interval '1 day',
-      null, null, null, 'EUR', 5, 'Ana', 'pista valida', null, null, null, null);
+      null, null, null, 'EUR', 5, '{}'::text[], 'Ana', 'pista valida', null, null, null, null, null);
     perform pg_temp.ok('rejects past deadline', false);
   exception when others then perform pg_temp.ok('rejects past deadline', sqlerrm = 'DEADLINE_IN_PAST', sqlerrm);
   end;
@@ -67,11 +67,11 @@ begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a2');
   select * into r from public.get_invite_preview(null, lower(substr(current_setting('test.code'),1,4)) || '-' || lower(substr(current_setting('test.code'),5)));
   perform pg_temp.ok('preview by lowercase dashed code', r.reason = 'ok' and r.owner_name = 'Ana' and r.member_count = 1, r.reason);
-  perform public.join_group(null, current_setting('test.code'), 'Beto', 'Me gusta el futbol', array['deporte'], 'Nada de dulces', null, '42');
+  perform public.join_group(null, current_setting('test.code'), 'Beto', 'Me gusta el futbol', array['deporte'], 'Nada de dulces', null, null, '42');
   execute 'reset role';
 
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
-  perform public.join_group(current_setting('test.token'), null, 'Carla', 'Amo los libros', null, null, null, null);
+  perform public.join_group(current_setting('test.token'), null, 'Carla', 'Amo los libros', null, null, null, null, null);
   execute 'reset role';
   perform pg_temp.ok('two members joined (code + link)',
     (select count(*) = 3 from public.group_members where group_id = current_setting('test.gid')::uuid));
@@ -94,12 +94,12 @@ do $$
 begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a4');
   begin
-    perform public.join_group(null, current_setting('test.code'), '  BETO ', 'Pista valida', null, null, null, null);
+    perform public.join_group(null, current_setting('test.code'), '  BETO ', 'Pista valida', null, null, null, null, null);
     perform pg_temp.ok('same name (case/spaces) is rejected', false);
   exception when others then perform pg_temp.ok('same name (case/spaces) is rejected', sqlerrm = 'NAME_TAKEN', sqlerrm);
   end;
   begin
-    perform public.join_group(null, current_setting('test.code'), 'Ána', 'Pista valida', null, null, null, null);
+    perform public.join_group(null, current_setting('test.code'), 'Ána', 'Pista valida', null, null, null, null, null);
     perform pg_temp.ok('same name with accent is rejected', false);
   exception when others then perform pg_temp.ok('same name with accent is rejected', sqlerrm = 'NAME_TAKEN', sqlerrm);
   end;
@@ -107,11 +107,11 @@ begin
 
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a2');
   begin
-    perform public.update_my_member(current_setting('test.gid')::uuid, 'ana', 'Me gusta el futbol', null, null, null, null);
+    perform public.update_my_member(current_setting('test.gid')::uuid, 'ana', 'Me gusta el futbol', null, null, null, null, null);
     perform pg_temp.ok('rename to a taken name is rejected', false);
   exception when others then perform pg_temp.ok('rename to a taken name is rejected', sqlerrm = 'NAME_TAKEN', sqlerrm);
   end;
-  perform public.update_my_member(current_setting('test.gid')::uuid, 'Beto', 'Me gusta el futbol', null, null, null, null);
+  perform public.update_my_member(current_setting('test.gid')::uuid, 'Beto', 'Me gusta el futbol', null, null, null, null, null);
   perform pg_temp.ok('keeping your own name is allowed', true);
   execute 'reset role';
 end $$;
@@ -176,7 +176,7 @@ begin
 
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
   begin
-    perform public.join_group(current_setting('test.token'), null, 'Carla', 'Amo los libros', null, null, null, null);
+    perform public.join_group(current_setting('test.token'), null, 'Carla', 'Amo los libros', null, null, null, null, null);
     perform pg_temp.ok('kicked user is banned', false);
   exception when others then perform pg_temp.ok('kicked user is banned', sqlerrm = 'BANNED', sqlerrm);
   end;
@@ -188,7 +188,7 @@ begin
   perform public.unban_member(current_setting('test.gid')::uuid, '00000000-0000-0000-0000-0000000000a3');
   execute 'reset role';
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
-  perform public.join_group(current_setting('test.token'), null, 'Carla', 'Amo los libros', null, null, null, null);
+  perform public.join_group(current_setting('test.token'), null, 'Carla', 'Amo los libros', null, null, null, null, null);
   execute 'reset role';
   perform pg_temp.ok('unbanned user can rejoin',
     exists (select 1 from public.group_members where user_id = '00000000-0000-0000-0000-0000000000a3'));
@@ -199,7 +199,7 @@ do $$
 declare r record;
 begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a4');
-  perform public.join_group(null, current_setting('test.code'), 'Dani', 'Fan del anime', null, null, null, null);
+  perform public.join_group(null, current_setting('test.code'), 'Dani', 'Fan del anime', null, null, null, null, null);
   execute 'reset role';
   perform pg_temp.ok('group auto-closes when full',
     (select status = 'closed' from public.groups where id = current_setting('test.gid')::uuid));
@@ -208,7 +208,7 @@ begin
   select * into r from public.get_invite_preview(current_setting('test.token'), null);
   perform pg_temp.ok('preview says closed', r.reason = 'closed', r.reason);
   begin
-    perform public.join_group(current_setting('test.token'), null, 'Eva', 'Pista larga', null, null, null, null);
+    perform public.join_group(current_setting('test.token'), null, 'Eva', 'Pista larga', null, null, null, null, null);
     perform pg_temp.ok('cannot join closed group', false);
   exception when others then perform pg_temp.ok('cannot join closed group', sqlerrm = 'GROUP_CLOSED', sqlerrm);
   end;
@@ -326,7 +326,7 @@ begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
   begin
     v_status := public.update_group(p_gid, p_name, null, now() + interval '30 days', p_deadline,
-      null, null, null, 'EUR', p_max)::text;
+      null, null, null, 'EUR', p_max, '{}'::text[])::text;
   exception when others then v_status := 'ERROR:' || sqlerrm;
   end;
   execute 'reset role';
@@ -338,7 +338,7 @@ declare v_gid uuid; v_r text; v_old timestamptz;
 begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
   v_gid := public.create_group('Reabrir', null, now() + interval '30 days', now() + interval '10 days',
-    null, null, null, 'EUR', 5, 'Carla', 'Me gusta leer', null, null, null, null);
+    null, null, null, 'EUR', 5, '{}'::text[], 'Carla', 'Me gusta leer', null, null, null, null, null);
   execute 'reset role';
 
   -- a) closed by deadline + new future deadline -> open
@@ -388,7 +388,7 @@ declare v_gid uuid;
 begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
   v_gid := public.create_group('Manual', null, now() + interval '30 days', now() + interval '10 days',
-    null, null, null, 'EUR', 5, 'Carla', 'Me gusta leer', null, null, null, null);
+    null, null, null, 'EUR', 5, '{}'::text[], 'Carla', 'Me gusta leer', null, null, null, null, null);
   perform public.set_group_open(v_gid, false);
   execute 'reset role';
   perform pg_temp.ok('set_group_open(false) -> closed_reason manual',
@@ -398,6 +398,64 @@ begin
   execute 'reset role';
   perform pg_temp.ok('set_group_open(true) -> reason cleared',
     (select status = 'open' and closed_reason is null from public.groups where id = v_gid));
+end $$;
+
+-- ---------------------------------------------------------------- dynamic sizes + new interests
+do $$
+declare v_gid uuid; v_token text; v_err text;
+begin
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
+  begin
+    perform public.create_group('Tallas mal', null, now() + interval '30 days', now() + interval '10 days',
+      null, null, null, 'EUR', 5, array['top'], 'Carla', 'Me gusta leer', null, null, null, null, null);
+    v_err := 'no error';
+  exception when others then v_err := sqlerrm;
+  end;
+  perform pg_temp.ok('create: an enabled size is required', v_err = 'SIZE_REQUIRED', v_err);
+
+  v_gid := public.create_group('Tallas', null, now() + interval '30 days', now() + interval '10 days',
+    null, null, null, 'EUR', 5, array['shoes', 'bogus', 'top', 'shoes'], 'Carla', 'Me gusta leer',
+    array['vino', 'astronomia'], null, 'S', '30', '37');
+  select invite_token into v_token from public.get_group_invite(v_gid);
+  execute 'reset role';
+  perform pg_temp.ok('size_fields normalized (order, dupes, unknown)',
+    (select size_fields = array['top', 'shoes'] from public.groups where id = v_gid),
+    (select size_fields::text from public.groups where id = v_gid));
+  perform pg_temp.ok('disabled size is not stored, new interests accepted',
+    (select bottom_size is null and clothing_size = 'S' and interests = array['vino', 'astronomia']
+     from public.group_members where group_id = v_gid and user_id = '00000000-0000-0000-0000-0000000000a3'));
+
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a4');
+  begin
+    perform public.join_group(v_token, null, 'Dani', 'Fan del anime', null, null, 'M', null, null);
+    v_err := 'no error';
+  exception when others then v_err := sqlerrm;
+  end;
+  perform pg_temp.ok('join: missing shoes size -> SIZE_REQUIRED', v_err = 'SIZE_REQUIRED', v_err);
+  perform public.join_group(v_token, null, 'Dani', 'Fan del anime', array['podcasts'], null, 'M', '32', '40');
+  begin
+    perform public.update_my_member(v_gid, 'Dani', 'Fan del anime', null, null, 'M', null, null);
+    v_err := 'no error';
+  exception when others then v_err := sqlerrm;
+  end;
+  perform pg_temp.ok('edit card: removing a required size -> SIZE_REQUIRED', v_err = 'SIZE_REQUIRED', v_err);
+  perform pg_temp.ok('get_my_member returns the sizes',
+    (select clothing_size = 'M' and shoe_size = '40' and bottom_size is null from public.get_my_member(v_gid)));
+  begin
+    perform bottom_size from public.group_members where group_id = v_gid;
+    v_err := 'readable';
+  exception when insufficient_privilege then v_err := 'denied';
+  end;
+  perform pg_temp.ok('others cannot read bottom_size', v_err = 'denied', v_err);
+  execute 'reset role';
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a5');
+  begin
+    perform public.join_group(v_token, null, 'Otro', 'Pista valida', array['inventado'], null, 'M', null, '40');
+    v_err := 'no error';
+  exception when others then v_err := sqlerrm;
+  end;
+  execute 'reset role';
+  perform pg_temp.ok('unknown interest rejected', v_err <> 'no error', v_err);
 end $$;
 
 -- ---------------------------------------------------------------- account deletion undoes the draw

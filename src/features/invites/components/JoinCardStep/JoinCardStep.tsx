@@ -8,22 +8,25 @@ import { Button } from '@/components/ui/Button';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { MemberCardForm } from '@/features/members/components/MemberCardForm';
 import {
-  memberCardSchema,
+  cardSchemaFor,
   type MemberCardFormValues,
   type MemberCardValues,
 } from '@/features/members/schemas';
+import type { SizeField } from '@/features/members/sizes';
 import { useJoinGroup, type JoinTarget } from '../../hooks/useJoinGroup';
 import styles from './styles.module.css';
 
 type JoinCardStepProps = {
   target: JoinTarget;
   defaultDisplayName: string;
+  /** Sizes the organizer asks for: only these are shown, and all are required. */
+  sizeFields: SizeField[];
 };
 
 // Step B of joining: "Tu carta". Nobody is a member until this is submitted.
-export function JoinCardStep({ target, defaultDisplayName }: JoinCardStepProps) {
+export function JoinCardStep({ target, defaultDisplayName, sizeFields }: JoinCardStepProps) {
   const form = useForm<MemberCardFormValues, unknown, MemberCardValues>({
-    resolver: zodResolver(memberCardSchema),
+    resolver: zodResolver(cardSchemaFor(sizeFields)),
     mode: 'onTouched',
     defaultValues: {
       displayName: defaultDisplayName,
@@ -31,6 +34,7 @@ export function JoinCardStep({ target, defaultDisplayName }: JoinCardStepProps) 
       interests: [],
       avoid: '',
       clothingSize: '',
+      bottomSize: '',
       shoeSize: '',
     },
   });
@@ -39,7 +43,7 @@ export function JoinCardStep({ target, defaultDisplayName }: JoinCardStepProps) 
   return (
     <FormProvider {...form}>
       <form className={styles.form} onSubmit={submit} noValidate>
-        <MemberCardForm />
+        <MemberCardForm sizeFields={sizeFields} />
         {error && (
           <Banner tone="warning" icon={<TriangleAlert />}>
             {error.message}

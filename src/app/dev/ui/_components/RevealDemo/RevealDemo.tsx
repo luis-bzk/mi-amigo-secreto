@@ -17,6 +17,7 @@ const FRIEND: SecretFriend = {
   interests: ['plantas', 'cafe', 'lectura'],
   avoid: 'Chocolate',
   clothingSize: 'M',
+  bottomSize: '32',
   shoeSize: '38',
 };
 

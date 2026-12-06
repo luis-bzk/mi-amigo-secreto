@@ -9,6 +9,7 @@ const friend: SecretFriend = {
   interests: [],
   avoid: null,
   clothingSize: null,
+  bottomSize: null,
   shoeSize: null,
 };
 

@@ -23,6 +23,7 @@ const GROUP: RoomGroup = {
   drawCount: 0,
   drawnAt: null,
   closedReason: null,
+  sizeFields: ['top', 'shoes'],
 };
 
 const NAMES = [

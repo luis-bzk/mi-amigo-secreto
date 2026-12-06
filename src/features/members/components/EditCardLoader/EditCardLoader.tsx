@@ -20,6 +20,7 @@ export async function EditCardLoader({ params }: EditCardLoaderProps) {
       suit={mine?.suit ?? 'heart'}
       defaults={me.card}
       nameLocked={group.status === 'drawn'}
+      sizeFields={group.sizeFields}
     />
   );
 }

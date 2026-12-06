@@ -40,6 +40,7 @@ export async function joinGroup(input: JoinGroupInput): Promise<Result<{ groupId
     p_interests: data.interests,
     p_avoid: sqlNullable(data.avoid),
     p_clothing_size: sqlNullable(data.clothingSize),
+    p_bottom_size: sqlNullable(data.bottomSize),
     p_shoe_size: sqlNullable(data.shoeSize),
   });
   if (error || !groupId) return failFromDbError(error);

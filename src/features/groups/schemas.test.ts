@@ -11,6 +11,7 @@ const valid = {
   budgetMax: 30,
   currency: 'EUR' as const,
   maxMembers: 10,
+  sizeFields: [] as ('top' | 'bottom' | 'shoes')[],
   eventAt: inDays(20),
   joinDeadline: inDays(10),
   displayName: 'Sofía',
@@ -18,6 +19,7 @@ const valid = {
   interests: ['plantas' as const],
   avoid: '',
   clothingSize: '' as const,
+  bottomSize: '',
   shoeSize: '',
 };
 
@@ -34,6 +36,16 @@ describe('createGroupInputSchema', () => {
       expect(result.data.description).toBeUndefined();
       expect(result.data.clothingSize).toBeUndefined();
     }
+  });
+
+  it('requires the owner card sizes the group asks for', () => {
+    expect(issuePaths({ ...valid, sizeFields: ['top', 'shoes'] })).toEqual([
+      'clothingSize',
+      'shoeSize',
+    ]);
+    expect(
+      issuePaths({ ...valid, sizeFields: ['top', 'shoes'], clothingSize: 'M', shoeSize: '38' }),
+    ).toEqual([]);
   });
 
   it('rejects a past deadline', () => {
