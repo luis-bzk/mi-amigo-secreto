@@ -6,6 +6,7 @@ import { failFromDbError } from '@/lib/errors';
 import { fail, ok, type Result } from '@/lib/result';
 import { sqlNullable } from '@/lib/rpc';
 import { createClient } from '@/lib/supabase/server';
+import type { GroupStatus } from './status';
 import { z } from 'zod';
 import {
   createGroupInputSchema,
@@ -39,7 +40,11 @@ export async function setGroupOpen(groupId: string, open: boolean): Promise<Resu
   return ok();
 }
 
-export async function updateGroup(input: UpdateGroupInput): Promise<Result> {
+// Returns the group's effective status after saving: extending the deadline of a group that
+// closed by date (or raising the maximum of a full one) reopens it in the database.
+export async function updateGroup(
+  input: UpdateGroupInput,
+): Promise<Result<{ status: GroupStatus }>> {
   await getCurrentUser();
   const parsed = updateGroupInputSchema.safeParse(input);
   if (!parsed.success) {
@@ -47,7 +52,7 @@ export async function updateGroup(input: UpdateGroupInput): Promise<Result> {
   }
   const data = parsed.data;
   const supabase = await createClient();
-  const { error } = await supabase.rpc('update_group', {
+  const { data: status, error } = await supabase.rpc('update_group', {
     p_group_id: data.groupId,
     p_name: data.name,
     p_description: sqlNullable(data.description),
@@ -59,9 +64,9 @@ export async function updateGroup(input: UpdateGroupInput): Promise<Result> {
     p_currency: data.currency,
     p_max_members: data.maxMembers,
   });
-  if (error) return failFromDbError(error);
+  if (error || !status) return failFromDbError(error);
   refreshGroup(data.groupId);
-  return ok();
+  return ok({ status });
 }
 
 export async function deleteGroup(groupId: string, confirmName: string): Promise<Result> {

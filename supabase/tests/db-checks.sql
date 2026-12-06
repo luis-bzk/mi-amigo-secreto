@@ -255,9 +255,9 @@ begin
   execute 'reset role';
 end $$;
 
--- 200 redraws: always a derangement + a full permutation
+-- 200 redraws: always a derangement + a full permutation + ONE single chain
 do $$
-declare i int; v_bad int := 0; v_dist text;
+declare i int; v_bad int := 0; v_not_cycle int := 0; v_dist text; v_cur uuid; v_steps int;
 begin
   create temp table a1_receivers (receiver uuid);
   for i in 1..200 loop
@@ -270,9 +270,20 @@ begin
        or (select count(*) from public.assignments where group_id = current_setting('test.gid')::uuid) <> 4 then
       v_bad := v_bad + 1;
     end if;
+    -- Follow the chain from Ana: it must come back to her after visiting all 4.
+    v_cur := '00000000-0000-0000-0000-0000000000a1'; v_steps := 0;
+    loop
+      select receiver_id into v_cur from public.assignments
+      where group_id = current_setting('test.gid')::uuid and giver_id = v_cur;
+      v_steps := v_steps + 1;
+      exit when v_cur = '00000000-0000-0000-0000-0000000000a1' or v_steps > 10;
+    end loop;
+    if v_steps <> 4 then v_not_cycle := v_not_cycle + 1; end if;
     insert into a1_receivers select receiver_id from public.assignments
       where group_id = current_setting('test.gid')::uuid and giver_id = '00000000-0000-0000-0000-0000000000a1';
   end loop;
+  perform pg_temp.ok('200 draws: always one single chain (no mutual pairs)', v_not_cycle = 0,
+    'not a single cycle=' || v_not_cycle);
   select string_agg(c::text, ',' order by c) into v_dist from (select count(*) c from a1_receivers group by receiver) s;
   perform pg_temp.ok('200 draws: no self, full permutation', v_bad = 0, 'bad=' || v_bad);
   perform pg_temp.ok('distribution of Ana''s receiver is spread (3 options)',
@@ -306,14 +317,97 @@ begin
   perform pg_temp.ok('11th code attempt is rate limited', v_err = 'RATE_LIMITED', coalesce(v_err, 'no error'));
 end $$;
 
+-- ---------------------------------------------------------------- update_group reopens (closed_reason)
+-- Carla (a3) owns a separate group; states are forced directly to test each case.
+create function pg_temp.upd(p_gid uuid, p_deadline timestamptz, p_max int, p_name text default 'Reabrir')
+returns text language plpgsql as $$
+declare v_status text;
+begin
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
+  begin
+    v_status := public.update_group(p_gid, p_name, null, now() + interval '30 days', p_deadline,
+      null, null, null, 'EUR', p_max)::text;
+  exception when others then v_status := 'ERROR:' || sqlerrm;
+  end;
+  execute 'reset role';
+  return v_status;
+end $$;
+
+do $$
+declare v_gid uuid; v_r text; v_old timestamptz;
+begin
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
+  v_gid := public.create_group('Reabrir', null, now() + interval '30 days', now() + interval '10 days',
+    null, null, null, 'EUR', 5, 'Carla', 'Me gusta leer', null, null, null, null);
+  execute 'reset role';
+
+  -- a) closed by deadline + new future deadline -> open
+  update public.groups set status = 'closed', closed_reason = 'deadline', join_deadline = now() - interval '1 day' where id = v_gid;
+  v_r := pg_temp.upd(v_gid, now() + interval '7 days', 5);
+  perform pg_temp.ok('a) closed by deadline + future deadline -> reopens',
+    v_r = 'open' and (select status = 'open' and closed_reason is null from public.groups where id = v_gid), v_r);
+
+  -- b) closed by hand + new future deadline -> stays closed
+  update public.groups set status = 'closed', closed_reason = 'manual' where id = v_gid;
+  v_r := pg_temp.upd(v_gid, now() + interval '8 days', 5);
+  perform pg_temp.ok('b) closed by hand + future deadline -> stays closed',
+    v_r = 'closed' and (select status = 'closed' and closed_reason = 'manual' from public.groups where id = v_gid), v_r);
+
+  -- c) closed because full + higher maximum -> open
+  insert into public.group_members (group_id, user_id, display_name, hint, suit) values
+    (v_gid, '00000000-0000-0000-0000-0000000000a4', 'Dani', 'Pista de Dani', 'spade'),
+    (v_gid, '00000000-0000-0000-0000-0000000000a5', 'Eva', 'Pista de Eva', 'diamond');
+  update public.groups set status = 'closed', closed_reason = 'full', max_members = 3 where id = v_gid;
+  v_r := pg_temp.upd(v_gid, (select join_deadline from public.groups where id = v_gid), 3);
+  perform pg_temp.ok('c0) full + same maximum -> stays closed', v_r = 'closed', v_r);
+  v_r := pg_temp.upd(v_gid, (select join_deadline from public.groups where id = v_gid), 6);
+  perform pg_temp.ok('c) closed because full + higher maximum -> reopens',
+    v_r = 'open' and (select status = 'open' and closed_reason is null from public.groups where id = v_gid), v_r);
+
+  -- e) closed by deadline + new deadline in the past -> error, stays closed
+  v_old := now() - interval '2 days';
+  update public.groups set status = 'closed', closed_reason = 'deadline', join_deadline = v_old where id = v_gid;
+  v_r := pg_temp.upd(v_gid, now() - interval '1 day', 6);
+  perform pg_temp.ok('e) closed by deadline + past deadline -> DEADLINE_IN_PAST, stays closed',
+    v_r = 'ERROR:DEADLINE_IN_PAST' and (select status = 'closed' from public.groups where id = v_gid), v_r);
+
+  -- f) closed by deadline, deadline UNCHANGED (still past), only the name -> saves, stays closed
+  v_r := pg_temp.upd(v_gid, v_old, 6, 'Reabrir editado');
+  perform pg_temp.ok('f) edit a closed group without touching the date still works',
+    v_r = 'closed' and (select name = 'Reabrir editado' and status = 'closed' from public.groups where id = v_gid), v_r);
+
+  -- d) drawn -> DRAW_ALREADY_DONE
+  update public.groups set status = 'drawn' where id = v_gid;
+  v_r := pg_temp.upd(v_gid, now() + interval '9 days', 6);
+  perform pg_temp.ok('d) drawn group -> DRAW_ALREADY_DONE', v_r = 'ERROR:DRAW_ALREADY_DONE', v_r);
+end $$;
+
+-- closing by hand records the reason; reopening clears it
+do $$
+declare v_gid uuid;
+begin
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
+  v_gid := public.create_group('Manual', null, now() + interval '30 days', now() + interval '10 days',
+    null, null, null, 'EUR', 5, 'Carla', 'Me gusta leer', null, null, null, null);
+  perform public.set_group_open(v_gid, false);
+  execute 'reset role';
+  perform pg_temp.ok('set_group_open(false) -> closed_reason manual',
+    (select status = 'closed' and closed_reason = 'manual' from public.groups where id = v_gid));
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
+  perform public.set_group_open(v_gid, true);
+  execute 'reset role';
+  perform pg_temp.ok('set_group_open(true) -> reason cleared',
+    (select status = 'open' and closed_reason is null from public.groups where id = v_gid));
+end $$;
+
 -- ---------------------------------------------------------------- account deletion undoes the draw
 do $$
 begin
   perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a2');
   perform public.prepare_account_deletion();
   execute 'reset role';
-  perform pg_temp.ok('deletion undoes draw',
-    (select status = 'closed' from public.groups where id = current_setting('test.gid')::uuid)
+  perform pg_temp.ok('deletion undoes draw (closed, reason manual)',
+    (select status = 'closed' and closed_reason = 'manual' from public.groups where id = current_setting('test.gid')::uuid)
     and not exists (select 1 from public.assignments where group_id = current_setting('test.gid')::uuid)
     and not exists (select 1 from public.group_members where user_id = '00000000-0000-0000-0000-0000000000a2'));
   perform pg_temp.ok('others notified of draw_undone',

@@ -1,4 +1,5 @@
 import type { Suit } from '@/components/cards/suits';
+import type { CloseReason } from '@/features/groups/edit-outcome';
 import type { GroupStatus } from '@/features/groups/status';
 import type { GroupInvite } from '@/features/invites/types';
 import type { MemberCardFormValues } from '@/features/members/schemas';
@@ -16,6 +17,8 @@ export type RoomGroup = {
   maxMembers: number;
   /** Effective status (an open group past its deadline counts as closed). */
   status: GroupStatus;
+  /** Why it is closed (stored status 'closed'): deadline, manual or full. */
+  closedReason: CloseReason | null;
   ownerId: string;
   drawCount: number;
   /** When the last draw (or redraw) happened. */

@@ -21,6 +21,7 @@ export type Database = {
           group_id: string
           receiver_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           giver_id: string
@@ -57,6 +58,7 @@ export type Database = {
           group_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           banned_at?: string
           banned_by: string
@@ -101,6 +103,7 @@ export type Database = {
           id: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -147,6 +150,7 @@ export type Database = {
           suit: Database["public"]["Enums"]["card_suit"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avoid?: string | null
           clothing_size?: string | null
@@ -196,6 +200,9 @@ export type Database = {
         Row: {
           budget_max: number | null
           budget_min: number | null
+          closed_reason:
+            | Database["public"]["Enums"]["group_close_reason"]
+            | null
           created_at: string
           currency: string
           description: string | null
@@ -211,10 +218,15 @@ export type Database = {
           name: string
           owner_id: string
           status: Database["public"]["Enums"]["group_status"]
+          effective_status: Database["public"]["Enums"]["group_status"] | null
         }
+        ComputedFields: "effective_status"
         Insert: {
           budget_max?: number | null
           budget_min?: number | null
+          closed_reason?:
+            | Database["public"]["Enums"]["group_close_reason"]
+            | null
           created_at?: string
           currency?: string
           description?: string | null
@@ -234,6 +246,9 @@ export type Database = {
         Update: {
           budget_max?: number | null
           budget_min?: number | null
+          closed_reason?:
+            | Database["public"]["Enums"]["group_close_reason"]
+            | null
           created_at?: string
           currency?: string
           description?: string | null
@@ -266,6 +281,7 @@ export type Database = {
           id: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           id?: never
@@ -291,16 +307,17 @@ export type Database = {
           created_at: string
           group_id: string | null
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           read_at: string | null
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           group_id?: string | null
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           read_at?: string | null
           type: Database["public"]["Enums"]["notification_type"]
           user_id: string
@@ -309,7 +326,7 @@ export type Database = {
           created_at?: string
           group_id?: string | null
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           read_at?: string | null
           type?: Database["public"]["Enums"]["notification_type"]
           user_id?: string
@@ -340,6 +357,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -397,11 +415,19 @@ export type Database = {
         Returns: number
       }
       effective_status: {
-        Args: { g: Database["public"]["Tables"]["groups"]["Row"] }
+        Args: {
+          g: Omit<
+            Database["public"]["Tables"]["groups"]["Row"],
+            Database["public"]["Tables"]["groups"]["ComputedFields"]
+          >
+        }
         Returns: Database["public"]["Enums"]["group_status"]
       }
-      generate_invite_token: { Args: never; Returns: string }
-      generate_join_code: { Args: never; Returns: string }
+      generate_invite_token: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_join_code: { Args: Record<PropertyKey, never>; Returns: string }
       get_group_invite: {
         Args: { p_group_id: string }
         Returns: {
@@ -427,7 +453,7 @@ export type Database = {
         }[]
       }
       get_my_groups_impact: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           group_name: string
           impact: string
@@ -487,6 +513,9 @@ export type Database = {
         Returns: {
           budget_max: number | null
           budget_min: number | null
+          closed_reason:
+            | Database["public"]["Enums"]["group_close_reason"]
+            | null
           created_at: string
           currency: string
           description: string | null
@@ -512,7 +541,7 @@ export type Database = {
       }
       mark_shuffle_seen: { Args: { p_group_id: string }; Returns: undefined }
       my_groups: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           event_at: string
           id: string
@@ -545,12 +574,15 @@ export type Database = {
         }
         Returns: undefined
       }
-      prepare_account_deletion: { Args: never; Returns: undefined }
+      prepare_account_deletion: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       regenerate_invite: {
         Args: { p_group_id: string; p_kind: string }
         Returns: undefined
       }
-      require_uid: { Args: never; Returns: string }
+      require_uid: { Args: Record<PropertyKey, never>; Returns: string }
       reveal_assignment: {
         Args: { p_group_id: string }
         Returns: {
@@ -564,7 +596,7 @@ export type Database = {
         }[]
       }
       run_daily_maintenance: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           event_at: string
           group_id: string
@@ -593,7 +625,7 @@ export type Database = {
           p_max_members: number
           p_name: string
         }
-        Returns: undefined
+        Returns: Database["public"]["Enums"]["group_status"]
       }
       update_my_member: {
         Args: {
@@ -610,6 +642,7 @@ export type Database = {
     }
     Enums: {
       card_suit: "heart" | "diamond" | "spade" | "club"
+      group_close_reason: "deadline" | "manual" | "full"
       group_status: "open" | "closed" | "drawn" | "finished"
       notification_type:
         | "joined_group"
@@ -750,6 +783,7 @@ export const Constants = {
   public: {
     Enums: {
       card_suit: ["heart", "diamond", "spade", "club"],
+      group_close_reason: ["deadline", "manual", "full"],
       group_status: ["open", "closed", "drawn", "finished"],
       notification_type: [
         "joined_group",
