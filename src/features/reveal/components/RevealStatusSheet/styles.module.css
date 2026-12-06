@@ -25,6 +25,11 @@
   overflow-wrap: anywhere;
 }
 
+.me {
+  font-weight: var(--fw-regular);
+  color: var(--color-text-muted);
+}
+
 .seen,
 .pending {
   display: inline-flex;

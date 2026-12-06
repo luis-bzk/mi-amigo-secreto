@@ -1,8 +1,15 @@
 import { INTEREST_IDS, type InterestId } from '@/features/members/interests';
 import type { Database } from '@/types/database';
-import type { SecretFriend } from './types';
+import type { RevealStatusEntry, SecretFriend } from './types';
 
 type FriendRow = Database['public']['Functions']['reveal_assignment']['Returns'][number];
+type StatusRow = Database['public']['Functions']['get_reveal_status']['Returns'][number];
+
+export const toRevealStatusEntry = (row: StatusRow): RevealStatusEntry => ({
+  userId: row.user_id,
+  name: row.display_name,
+  revealed: row.revealed,
+});
 
 const isInterest = (value: string): value is InterestId =>
   (INTEREST_IDS as readonly string[]).includes(value);

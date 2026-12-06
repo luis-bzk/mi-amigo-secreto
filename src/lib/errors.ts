@@ -4,6 +4,7 @@ import { fail, type Result } from './result';
 export const ERROR_MESSAGES = {
   UNAUTHENTICATED: 'Tu sesión expiró. Vuelve a iniciar sesión.',
   NOT_OWNER: 'Solo el organizador puede hacer esto.',
+  NOT_MEMBER: 'No formas parte de este grupo.',
   GROUP_NOT_FOUND: 'Esta invitación no es válida o ya no existe.',
   INVITE_INVALID: 'Esta invitación no es válida o ya no existe.',
   GROUP_CLOSED: 'Las inscripciones de este grupo están cerradas.',

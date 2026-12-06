@@ -1,0 +1,54 @@
+/* A highlighted pill at the top of the room: tap target, hard shadow, presses down. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-xs);
+  min-height: var(--touch-min);
+  max-width: 100%;
+  padding: 0 var(--space-m);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-highlight);
+  color: var(--color-highlight-text);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-semibold);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.badge:active {
+  box-shadow: var(--shadow-press);
+  transform: translateY(var(--space-3xs));
+}
+
+.badge[data-done] {
+  background-color: var(--color-action);
+  color: var(--color-action-text);
+}
+
+.badge svg {
+  flex-shrink: 0;
+  width: var(--icon-s);
+  height: var(--icon-s);
+}
+
+.count {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  margin-left: calc(var(--space-2xs) * -1);
+}

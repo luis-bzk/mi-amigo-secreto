@@ -253,6 +253,20 @@ begin
   exception when others then perform pg_temp.ok('redraw requires exact name', sqlerrm = 'CONFIRM_MISMATCH', sqlerrm);
   end;
   execute 'reset role';
+
+  -- Reveal status: any member sees who already saw their card (never who got whom).
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a2');
+  perform pg_temp.ok('participant sees reveal status (all 4 revealed)',
+    (select count(*) = 4 and bool_and(revealed) from public.get_reveal_status(current_setting('test.gid')::uuid)));
+  execute 'reset role';
+
+  perform pg_temp.act_as('00000000-0000-0000-0000-0000000000a5');
+  begin
+    perform public.get_reveal_status(current_setting('test.gid')::uuid);
+    perform pg_temp.ok('non-member cannot see reveal status', false, 'got the list');
+  exception when others then perform pg_temp.ok('non-member cannot see reveal status', sqlerrm = 'NOT_MEMBER', sqlerrm);
+  end;
+  execute 'reset role';
 end $$;
 
 -- 200 redraws: always a derangement + a full permutation + ONE single chain

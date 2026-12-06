@@ -3,9 +3,10 @@ import { Banner } from '@/components/ui/Banner';
 import { LocalDateTime } from '@/components/ui/LocalDateTime';
 import type { RoomGroup, RoomMe, RoomMember } from '@/features/room/types';
 import { formatBudget } from '@/lib/money';
-import { getSecretFriend } from '../../queries';
+import { getRevealStatusList, getSecretFriend } from '../../queries';
 import type { EventInfo } from '../../types';
 import { RevealFlow } from '../RevealFlow';
+import { RevealProgress } from '../RevealProgress';
 import { RevealedView } from '../RevealedView';
 import styles from './styles.module.css';
 
@@ -18,7 +19,10 @@ type RevealAreaProps = {
 // The room after the draw. Already revealed → the card, rendered on the server, no animation.
 // Otherwise the client flow (shuffle on the first visit, then the deck).
 export async function RevealArea({ group, members, me }: RevealAreaProps) {
-  const friend = me.revealed ? await getSecretFriend(group.id) : null;
+  const [friend, reveals] = await Promise.all([
+    me.revealed ? getSecretFriend(group.id) : null,
+    getRevealStatusList(group.id),
+  ]);
   const event: EventInfo = {
     eventAt: group.eventAt,
     location: group.location,
@@ -28,6 +32,13 @@ export async function RevealArea({ group, members, me }: RevealAreaProps) {
 
   return (
     <div className={styles.area}>
+      <RevealProgress
+        // Distinct from RevealFlow's key (same parent); a redraw resets the counter.
+        key={`progress-${group.drawCount}`}
+        groupId={group.id}
+        myUserId={me.userId}
+        initialEntries={reveals}
+      />
       {group.status === 'finished' && (
         <Banner tone="accent" icon={<PartyPopper />}>
           ¡El evento ya pasó! Esperamos que hayas acertado con el regalo.

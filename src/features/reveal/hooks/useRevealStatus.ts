@@ -5,13 +5,14 @@ import { useToast } from '@/components/ui/Toast';
 import { getRevealStatus } from '../actions';
 import type { RevealStatusEntry } from '../types';
 
-// Loads "who already saw their card" on demand (owner menu).
-export function useRevealStatus(groupId: string) {
+// "Who already saw their card". Starts with the list rendered on the server and
+// refreshes it on demand (when the sheet opens), so it is never stale for long.
+export function useRevealStatus(groupId: string, initial: RevealStatusEntry[]) {
   const toast = useToast();
-  const [entries, setEntries] = useState<RevealStatusEntry[]>([]);
+  const [entries, setEntries] = useState(initial);
   const [isLoading, startTransition] = useTransition();
 
-  const load = (onLoaded: () => void) =>
+  const refresh = () =>
     startTransition(async () => {
       const result = await getRevealStatus(groupId);
       if (!result.ok) {
@@ -19,8 +20,7 @@ export function useRevealStatus(groupId: string) {
         return;
       }
       setEntries(result.data);
-      onLoaded();
     });
 
-  return { entries, load, isLoading };
+  return { entries, refresh, isLoading };
 }

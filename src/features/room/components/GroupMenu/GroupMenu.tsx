@@ -2,7 +2,6 @@
 
 import {
   Ban,
-  Eye,
   Info,
   Lock,
   LockOpen,
@@ -19,8 +18,6 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { IconButton } from '@/components/ui/IconButton';
 import { drawGroup } from '@/features/draw/actions';
 import { deleteGroup, leaveGroup, setGroupOpen } from '@/features/groups/actions';
-import { RevealStatusSheet } from '@/features/reveal/components/RevealStatusSheet';
-import { useRevealStatus } from '@/features/reveal/hooks/useRevealStatus';
 import { useBans } from '../../hooks/useBans';
 import { useRoomAction } from '../../hooks/useRoomAction';
 import type { RoomGroup } from '../../types';
@@ -37,7 +34,7 @@ type GroupMenuProps = {
 };
 
 type Dialog =
-  'close' | 'delete' | 'leave' | 'bans' | 'info' | 'reveals' | 'redraw' | 'redrawConfirm' | null;
+  'close' | 'delete' | 'leave' | 'bans' | 'info' | 'redraw' | 'redrawConfirm' | null;
 
 // 1 draw + 3 redraws (same limit as public.draw_group).
 const MAX_DRAWS = 4;
@@ -47,7 +44,6 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
   const [dialog, setDialog] = useState<Dialog>(null);
   const { run, isPending } = useRoomAction();
   const { bans, load: loadBans, remove: removeBan, isLoading: bansLoading } = useBans(group.id);
-  const reveals = useRevealStatus(group.id);
 
   const beforeDraw = group.status === 'open' || group.status === 'closed';
   const redrawsLeft = MAX_DRAWS - group.drawCount;
@@ -78,11 +74,6 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
             onClick={() => setMenuOpen(false)}
           >
             Editar mi carta
-          </MenuItem>
-        )}
-        {isOwner && !beforeDraw && (
-          <MenuItem icon={<Eye />} onClick={() => reveals.load(() => openDialog('reveals'))}>
-            {reveals.isLoading ? 'Cargando…' : 'Estado de las cartas'}
           </MenuItem>
         )}
         {canRedraw && (
@@ -137,11 +128,6 @@ export function GroupMenu({ group, memberCount, isOwner, canReopen }: GroupMenuP
         onClose={closeDialog}
         group={group}
         memberCount={memberCount}
-      />
-      <RevealStatusSheet
-        open={dialog === 'reveals'}
-        onClose={closeDialog}
-        entries={reveals.entries}
       />
       <BansSheet
         open={dialog === 'bans'}

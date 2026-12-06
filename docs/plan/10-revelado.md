@@ -78,10 +78,12 @@ Diseño: lámina "Carta revelada".
 - En visitas posteriores se renderiza directamente en el servidor, sin animación.
 - Si el amigo actualiza sus pistas, se verán actualizadas porque se leen en cada visita.
 
-## 5. Estado de las cartas (organizador)
-`RevealStatusSheet`, desde el menú ⋯ cuando el grupo está `drawn`:
-- `rpc('get_reveal_status')`.
-- Lista de participantes con "Ya vio su carta" ✓ o "Pendiente".
+## 5. Estado de las cartas (todos los miembros)
+`RevealProgress`: etiqueta destacada arriba de la sala tras el sorteo ("9/10 ya vieron su carta").
+Al tocarla abre `RevealStatusSheet`:
+- `rpc('get_reveal_status')`: cualquier miembro del grupo (migración `20261205000300`). Se carga
+  en el servidor y se refresca al abrir la lista.
+- Lista de participantes con "Ya la vio" ✓ o "Pendiente", marcando "(tú)".
 - **Nunca** muestra a quién le tocó cada uno.
 
 ## 6. Banners de la vista sorteada

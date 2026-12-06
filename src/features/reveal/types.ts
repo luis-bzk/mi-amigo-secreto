@@ -14,7 +14,7 @@ export type SecretFriend = {
   shoeSize: string | null;
 };
 
-// Owner view: who already saw their card. Never who got whom.
+// Any member: who already saw their card. Never who got whom.
 export type RevealStatusEntry = {
   userId: string;
   name: string;

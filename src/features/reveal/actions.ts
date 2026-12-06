@@ -5,7 +5,7 @@ import { getCurrentUser } from '@/features/auth/queries';
 import { failFromDbError } from '@/lib/errors';
 import { fail, ok, type Result } from '@/lib/result';
 import { createClient } from '@/lib/supabase/server';
-import { toSecretFriend } from './mappers';
+import { toRevealStatusEntry, toSecretFriend } from './mappers';
 import type { RevealStatusEntry, SecretFriend } from './types';
 
 const groupIdSchema = z.uuid();
@@ -24,7 +24,7 @@ export async function revealAssignment(groupId: string): Promise<Result<SecretFr
   return ok(toSecretFriend(row));
 }
 
-// (Owner) Who already saw their card.
+// (Any member) Who already saw their card. Refreshes the list when the sheet opens.
 export async function getRevealStatus(groupId: string): Promise<Result<RevealStatusEntry[]>> {
   await getCurrentUser();
   if (!groupIdSchema.safeParse(groupId).success) return fail('INVALID_INPUT', 'Grupo no válido.');
@@ -32,7 +32,5 @@ export async function getRevealStatus(groupId: string): Promise<Result<RevealSta
   const supabase = await createClient();
   const { data, error } = await supabase.rpc('get_reveal_status', { p_group_id: groupId });
   if (error || !data) return failFromDbError(error);
-  return ok(
-    data.map((row) => ({ userId: row.user_id, name: row.display_name, revealed: row.revealed })),
-  );
+  return ok(data.map(toRevealStatusEntry));
 }
